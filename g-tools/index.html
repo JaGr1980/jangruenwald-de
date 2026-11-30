@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jan Grünwald - G-Tools</title>
-  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
   <style>
     html, body {
       margin: 0;
@@ -108,19 +108,119 @@
       height: auto;
       margin: 0 auto 0.75rem;
     }
+
+    .lang {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 2;
+    }
+
+    .lang-toggle {
+      display: block;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      line-height: 0;
+      border-radius: 2px;
+    }
+
+    .lang-toggle:focus-visible {
+      outline: 2px solid #ff914d;
+      outline-offset: 3px;
+    }
+
+    .flag {
+      display: block;
+      width: 28px;
+      height: 18px;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+    }
+
+    .lang-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.35rem);
+      right: 0;
+      min-width: 9.5rem;
+      margin: 0;
+      padding: 0.3rem;
+      list-style: none;
+      background: #ededed;
+      border-radius: 0.4rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .lang:hover .lang-menu,
+    .lang:focus-within .lang-menu {
+      display: block;
+    }
+
+    .lang-menu button {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      width: 100%;
+      padding: 0.4rem 0.5rem;
+      border: 0;
+      border-radius: 0.3rem;
+      background: transparent;
+      color: #1a1a1a;
+      font: inherit;
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .lang-menu button:hover,
+    .lang-menu button:focus-visible {
+      background: #ffffff;
+      outline: none;
+    }
+
+    .lang-menu button[aria-current="true"] {
+      color: #ff914d;
+      font-weight: 650;
+    }
+
+    .lang-menu .flag {
+      width: 22px;
+      height: 14px;
+    }
   </style>
 </head>
 <body>
+  <div class="lang">
+    <button class="lang-toggle" type="button" data-switch aria-label="Sprache wechseln">
+      <svg class="flag" viewBox="0 0 60 30" aria-hidden="true" data-flag></svg>
+    </button>
+    <ul class="lang-menu">
+      <li>
+        <button type="button" data-set="de">
+          <svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>
+          Deutsch
+        </button>
+      </li>
+      <li>
+        <button type="button" data-set="en">
+          <svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk"><path d="M0,0 h60 v30 h-60 z"/></clipPath><g clip-path="url(#uk)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#fff" stroke-width="6"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></g></svg>
+          English
+        </button>
+      </li>
+    </ul>
+  </div>
   <main>
     <img class="logo" src="G-Tools.png" alt="G-Tools" width="280">
     <h1>G-Tools</h1>
-    <p class="lead">Apps von Jan Grünwald.</p>
+    <p class="lead" data-i18n="lead">Apps von Jan Grünwald.</p>
 
     <section>
       <img class="app-icon" src="GymTimer.png" alt="GymTimer" width="160">
       <h2>GymTimer</h2>
-      <p>Trainings-Timer.</p>
-      <p class="note">Werbevideo und Store-Links folgen.</p>
+      <p data-i18n="gym">Trainings-Timer.</p>
+      <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
       <div class="placeholders">
         <div class="slot">Video</div>
         <div class="slot">Stores</div>
@@ -130,8 +230,8 @@
     <section>
       <img class="app-icon" src="NutriTimer.png" alt="NutriTimer" width="160">
       <h2>NutriTimer</h2>
-      <p>NutriTimer erweitert Open Food Facts nur lesend, privat pro Konto.</p>
-      <p class="note">Werbevideo und Store-Links folgen.</p>
+      <p data-i18n="nutri">NutriTimer erweitert Open Food Facts nur lesend, privat pro Konto.</p>
+      <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
       <div class="placeholders">
         <div class="slot">Video</div>
         <div class="slot">Stores</div>
@@ -140,8 +240,8 @@
 
     <section>
       <h2>StraightCook</h2>
-      <p>StraightCook sammelt Rezepte.</p>
-      <p class="note">Werbevideo und Store-Links folgen.</p>
+      <p data-i18n="cook">StraightCook sammelt Rezepte.</p>
+      <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
       <div class="placeholders">
         <div class="slot">Video</div>
         <div class="slot">Stores</div>
@@ -150,8 +250,8 @@
 
     <section>
       <h2>Time2Garden</h2>
-      <p>Garten-Timer.</p>
-      <p class="note">Werbevideo und Store-Links folgen.</p>
+      <p data-i18n="garden">Garten-Timer.</p>
+      <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
       <div class="placeholders">
         <div class="slot">Video</div>
         <div class="slot">Stores</div>
@@ -160,5 +260,64 @@
 
     <p><a href="/">jangruenwald.de</a></p>
   </main>
+  <script>
+    (function () {
+      var key = "jg-lang";
+      var copy = {
+        de: {
+          lead: "Apps von Jan Grünwald.",
+          gym: "Trainings-Timer.",
+          nutri: "NutriTimer erweitert Open Food Facts nur lesend, privat pro Konto.",
+          cook: "StraightCook sammelt Rezepte.",
+          garden: "Garten-Timer.",
+          note: "Werbevideo und Store-Links folgen."
+        },
+        en: {
+          lead: "Apps by Jan Grünwald.",
+          gym: "Workout timer.",
+          nutri: "NutriTimer extends Open Food Facts read-only, private per account.",
+          cook: "StraightCook collects recipes.",
+          garden: "Garden timer.",
+          note: "Promo video and store links to follow."
+        }
+      };
+      var flags = {
+        de: '<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/>',
+        en: '<clipPath id="uk-btn"><path d="M0,0 h60 v30 h-60 z"/></clipPath><g clip-path="url(#uk-btn)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#fff" stroke-width="6"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></g>'
+      };
+      var views = { de: "0 0 5 3", en: "0 0 60 30" };
+      var flag = document.querySelector("[data-flag]");
+      var toggle = document.querySelector("[data-switch]");
+
+      function apply(lang) {
+        var text = copy[lang];
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach(function (node) {
+          node.textContent = text[node.getAttribute("data-i18n")];
+        });
+        var other = lang === "de" ? "en" : "de";
+        flag.setAttribute("viewBox", views[other]);
+        flag.innerHTML = flags[other];
+        toggle.setAttribute("aria-label", lang === "de" ? "Switch to English" : "Auf Deutsch wechseln");
+        document.querySelectorAll("[data-set]").forEach(function (button) {
+          button.setAttribute("aria-current", button.getAttribute("data-set") === lang ? "true" : "false");
+        });
+        try { localStorage.setItem(key, lang); } catch (e) {}
+      }
+
+      toggle.addEventListener("click", function () {
+        apply(document.documentElement.lang === "de" ? "en" : "de");
+      });
+      document.querySelectorAll("[data-set]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          apply(button.getAttribute("data-set"));
+        });
+      });
+
+      var saved = "de";
+      try { saved = localStorage.getItem(key) || "de"; } catch (e) {}
+      apply(saved === "en" ? "en" : "de");
+    })();
+  </script>
 </body>
 </html>
