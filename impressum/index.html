@@ -1,63 +1,76 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jan Grünwald - Impressum</title>
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <style>
-    body { margin: 0; background: #D9D9D9; color: #1a1a1a; font-family: system-ui, sans-serif; }
-    header, footer { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.25rem; }
-    nav { display: flex; gap: 1.25rem; }
-    a { color: #1a1a1a; text-decoration: none; }
-    nav a:hover, footer a:hover { color: #ff914d; }
-    main { width: min(40rem, calc(100% - 2.5rem)); margin: 0 auto; padding: 1rem 0 2rem; line-height: 1.55; }
-    h1 { color: #ff914d; font-size: 1.8rem; }
-    h2 { font-size: 1.15rem; margin: 1.4rem 0 0.4rem; }
-    button#copy-mail { font: inherit; color: #ff914d; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
-    #copy-mail-hint { margin-left: 0.4rem; color: #333; }
-    footer { display: block; text-align: center; font-size: 0.9rem; color: #333; }
-    .footer-links a { margin: 0 0.45rem; color: #333; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jan Grünwald - Impressum</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+body{margin:0;min-height:100vh;background:#D9D9D9;color:#1a1a1a;font-family:system-ui,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;background:#cfcfcf;border-bottom:1px solid #bdbdbd}
+nav{display:flex}nav a{color:#1a1a1a;text-decoration:none;padding:.85rem 1.15rem}nav a+a{border-left:1px solid #b5b5b5}nav a:hover{background:#ff914d;color:#1a1a1a}
+.lang{margin-right:1rem;position:relative}
+main{width:min(40rem,calc(100% - 2.5rem));margin:0 auto;padding:1rem 0 2rem;line-height:1.55;flex:1}
+h1{color:#ff914d;font-size:1.8rem}h2{font-size:1.15rem;margin:1.4rem 0 .4rem}
+#copy-mail{font:inherit;color:#ff914d;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+#copy-mail-hint{margin-left:.4rem;color:#333}
+footer{text-align:center;font-size:.9rem;color:#333;padding:1rem;border-top:1px solid #bdbdbd}
+footer a{color:#333;text-decoration:none}.footer-links a{margin:0 .45rem}footer a:hover{color:#ff914d}
+.lang-toggle{display:block;padding:0;border:0;background:transparent;cursor:pointer;line-height:0}
+.flag{display:block;width:28px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.lang-menu{display:none;position:absolute;top:calc(100% + .35rem);right:0;min-width:9.5rem;margin:0;padding:.3rem;list-style:none;background:#ededed;border-radius:.4rem}
+.lang:hover .lang-menu,.lang:focus-within .lang-menu{display:block}
+.lang-menu button{display:flex;align-items:center;gap:.55rem;width:100%;padding:.4rem .5rem;border:0;border-radius:.3rem;background:transparent;color:#1a1a1a;font:inherit;cursor:pointer}
+.lang-menu button[aria-current="true"]{color:#ff914d;font-weight:650}.lang-menu .flag{width:22px;height:14px}
+</style>
 </head>
 <body>
-  <header>
-    <nav><a href="/">Start</a><a href="/g-tools/">G-Tools</a></nav>
-  </header>
-  <main>
-    <h1>Impressum</h1>
-    <p>Angaben gemäß § 5 DDG:</p>
-    <p>Jan Grünwald<br>Teerofenweg 17a<br>16727 Oberkrämer<br>Deutschland</p>
-    <p>Kontakt: <button type="button" id="copy-mail">g-tools@gmx.net</button><span id="copy-mail-hint" hidden>E-Mail kopiert</span></p>
-    <p>Umsatzsteuer-ID: Nicht vorhanden (Kleinunternehmer gemäß § 19 UStG)</p>
-    <p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Jan Grünwald</p>
-    <h2>Haftungsausschluss</h2>
-    <p>Haftung für Inhalte. Die Inhalte dieser Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden. Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Eine Verpflichtung zur Überwachung übermittelter oder gespeicherter fremder Informationen besteht jedoch nicht.</p>
-    <p>Haftung für Nutzung. Die Nutzung der Seiten erfolgt auf eigene Gefahr. Der Anbieter haftet nicht für Schäden, die durch die Nutzung oder Nichtnutzung entstehen, es sei denn, diese wurden vorsätzlich oder grob fahrlässig verursacht.</p>
-    <h2>Allgemeine Geschäftsbedingungen</h2>
-    <p>1. Geltungsbereich. Die Apps werden kostenlos zur Verfügung gestellt. Durch die Nutzung akzeptieren Sie diese Geschäftsbedingungen. Der Anbieter behält sich vor, in Zukunft kostenpflichtige Premium-Funktionen oder eine werbefreie Version anzubieten.</p>
-    <p>2. Nutzungsrechte. Die Apps dürfen ausschließlich für private, nicht-kommerzielle Zwecke genutzt werden. Eine Weitergabe, Vervielfältigung, Dekompilierung oder kommerzielle Nutzung ist ohne ausdrückliche Genehmigung des Anbieters untersagt.</p>
-    <p>3. Gewährleistung. Die Apps werden „wie besehen“ (as-is) bereitgestellt. Es besteht kein Anspruch auf Fehlerfreiheit, ununterbrochene Verfügbarkeit oder Eignung für einen bestimmten Zweck. Der Anbieter übernimmt keine Garantie für die Funktionsfähigkeit auf allen Geräten.</p>
-    <p>4. Haftungsbeschränkung. Der Anbieter haftet nur bei Vorsatz und grober Fahrlässigkeit. Die Haftung für leichte Fahrlässigkeit ist ausgeschlossen, soweit nicht Leben, Körper, Gesundheit oder wesentliche Vertragspflichten betroffen sind. Die Haftung für Datenverlust ist auf den typischen, vorhersehbaren Schaden begrenzt.</p>
-    <p>5. Datenschutz. Die Apps speichern Einstellungen, Timer-Konfigurationen und gespeicherte Workouts ausschließlich lokal auf dem Gerät. Es werden keine personenbezogenen Daten an den Anbieter oder Dritte übermittelt. Die Apps brauchen dafür keine Internetverbindung und sammeln keine Nutzungsstatistiken. Timer-Benachrichtigungen bleiben, wenn sie eingeschaltet sind, auf dem Gerät.</p>
-    <p>6. Änderungen der AGB. Der Anbieter behält sich das Recht vor, diese AGB jederzeit zu ändern. Die Nutzung nach einer Änderung gilt als Zustimmung.</p>
-    <p>7. Anwendbares Recht. Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts (CISG).</p>
-    <h2>Streitbeilegung</h2>
-    <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr">https://ec.europa.eu/consumers/odr</a></p>
-    <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).</p>
-    <p>© 2025–2026 G-Tools. Alle Rechte vorbehalten.</p>
-  </main>
-  <footer>
-    <p>Copyright © 2026 G-Tools. Alle Rechte vorbehalten.</p>
-    <p class="footer-links"><a href="/datenschutz/">Datenschutzerklärung</a> <a href="/impressum/">AGB / Impressum</a> | <a href="/sitemap/">Site Map</a></p>
-  </footer>
-  <script>
-    document.getElementById("copy-mail").addEventListener("click", async function () {
-      await navigator.clipboard.writeText("g-tools@gmx.net");
-      var hint = document.getElementById("copy-mail-hint");
-      hint.hidden = false;
-      setTimeout(function () { hint.hidden = true; }, 2000);
-    });
-  </script>
+<header>
+<nav><a href="/" data-i18n="nav">Start</a><a href="/g-tools/">G-Tools</a></nav>
+<div class="lang"><button class="lang-toggle" type="button" data-switch><svg class="flag" viewBox="0 0 5 3" data-flag></svg></button>
+<ul class="lang-menu">
+<li><button type="button" data-set="de"><svg class="flag" viewBox="0 0 5 3"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>Deutsch</button></li>
+<li><button type="button" data-set="en"><svg class="flag" viewBox="0 0 60 30"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></svg>English</button></li>
+</ul></div>
+</header>
+<main>
+<h1 data-i18n="h1">Impressum</h1>
+<p data-i18n="law">Angaben gemäß § 5 DDG:</p>
+<p>Jan Grünwald<br>Teerofenweg 17a<br>16727 Oberkrämer<br><span data-i18n="country">Deutschland</span></p>
+<p><span data-i18n="contact">Kontakt:</span> <button type="button" id="copy-mail">g-tools@gmx.net</button><span id="copy-mail-hint" hidden data-i18n="copied">E-Mail kopiert</span></p>
+<p data-i18n="vat">Umsatzsteuer-ID: Nicht vorhanden (Kleinunternehmer gemäß § 19 UStG)</p>
+<p data-i18n="resp">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Jan Grünwald</p>
+<h2 data-i18n="disc">Haftungsausschluss</h2>
+<p data-i18n="c1">Haftung für Inhalte. Die Inhalte dieser Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität kann keine Gewähr übernommen werden. Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich.</p>
+<p data-i18n="c2">Haftung für Nutzung. Die Nutzung erfolgt auf eigene Gefahr. Der Anbieter haftet nicht für Schäden durch Nutzung oder Nichtnutzung, außer bei Vorsatz oder grober Fahrlässigkeit.</p>
+<h2 data-i18n="terms">Allgemeine Geschäftsbedingungen</h2>
+<p data-i18n="t1">1. Geltungsbereich. Die Apps werden kostenlos bereitgestellt. Durch die Nutzung akzeptieren Sie diese Bedingungen. Kostenpflichtige Funktionen können später hinzukommen.</p>
+<p data-i18n="t2">2. Nutzungsrechte. Nur private, nicht-kommerzielle Nutzung. Weitergabe, Vervielfältigung, Dekompilierung oder kommerzielle Nutzung nur mit Genehmigung.</p>
+<p data-i18n="t3">3. Gewährleistung. Die Apps werden „wie besehen“ bereitgestellt. Kein Anspruch auf Fehlerfreiheit, ständige Verfügbarkeit oder Eignung für einen bestimmten Zweck.</p>
+<p data-i18n="t4">4. Haftung. Nur bei Vorsatz und grober Fahrlässigkeit. Leichte Fahrlässigkeit ist ausgeschlossen, soweit nicht Leben, Körper, Gesundheit oder wesentliche Pflichten betroffen sind.</p>
+<p data-i18n="t5">5. Datenschutz. Einstellungen, Timer und Workouts bleiben auf dem Gerät. Keine Übermittlung personenbezogener Daten, keine Nutzungsstatistiken.</p>
+<p data-i18n="t6">6. Änderungen. Diese Bedingungen können geändert werden. Die weitere Nutzung gilt als Zustimmung.</p>
+<p data-i18n="t7">7. Recht. Es gilt das Recht der Bundesrepublik Deutschland, ohne UN-Kaufrecht.</p>
+<h2 data-i18n="odr">Streitbeilegung</h2>
+<p data-i18n="odr1">Die EU-Plattform zur Online-Streitbeilegung: https://ec.europa.eu/consumers/odr</p>
+<p data-i18n="odr2">Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).</p>
+<p>© 2025–2026 G-Tools. <span data-i18n="rights">Alle Rechte vorbehalten.</span></p>
+</main>
+<footer>
+<p data-i18n="copy">Copyright © 2026 G-Tools. Alle Rechte vorbehalten.</p>
+<p class="footer-links"><a href="/datenschutz/" data-i18n="priv">Datenschutzerklärung</a> <a href="/impressum/" data-i18n="legal">AGB / Impressum</a> | <a href="/sitemap/">Site Map</a></p>
+</footer>
+<script>
+(function(){
+var T={de:{nav:"Start",h1:"Impressum",law:"Angaben gemäß § 5 DDG:",country:"Deutschland",contact:"Kontakt:",copied:"E-Mail kopiert",vat:"Umsatzsteuer-ID: Nicht vorhanden (Kleinunternehmer gemäß § 19 UStG)",resp:"Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Jan Grünwald",disc:"Haftungsausschluss",c1:"Haftung für Inhalte. Die Inhalte dieser Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität kann keine Gewähr übernommen werden. Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich.",c2:"Haftung für Nutzung. Die Nutzung erfolgt auf eigene Gefahr. Der Anbieter haftet nicht für Schäden durch Nutzung oder Nichtnutzung, außer bei Vorsatz oder grober Fahrlässigkeit.",terms:"Allgemeine Geschäftsbedingungen",t1:"1. Geltungsbereich. Die Apps werden kostenlos bereitgestellt. Durch die Nutzung akzeptieren Sie diese Bedingungen. Kostenpflichtige Funktionen können später hinzukommen.",t2:"2. Nutzungsrechte. Nur private, nicht-kommerzielle Nutzung. Weitergabe, Vervielfältigung, Dekompilierung oder kommerzielle Nutzung nur mit Genehmigung.",t3:"3. Gewährleistung. Die Apps werden „wie besehen“ bereitgestellt. Kein Anspruch auf Fehlerfreiheit, ständige Verfügbarkeit oder Eignung für einen bestimmten Zweck.",t4:"4. Haftung. Nur bei Vorsatz und grober Fahrlässigkeit. Leichte Fahrlässigkeit ist ausgeschlossen, soweit nicht Leben, Körper, Gesundheit oder wesentliche Pflichten betroffen sind.",t5:"5. Datenschutz. Einstellungen, Timer und Workouts bleiben auf dem Gerät. Keine Übermittlung personenbezogener Daten, keine Nutzungsstatistiken.",t6:"6. Änderungen. Diese Bedingungen können geändert werden. Die weitere Nutzung gilt als Zustimmung.",t7:"7. Recht. Es gilt das Recht der Bundesrepublik Deutschland, ohne UN-Kaufrecht.",odr:"Streitbeilegung",odr1:"Die EU-Plattform zur Online-Streitbeilegung: https://ec.europa.eu/consumers/odr",odr2:"Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).",rights:"Alle Rechte vorbehalten.",copy:"Copyright © 2026 G-Tools. Alle Rechte vorbehalten.",priv:"Datenschutzerklärung",legal:"AGB / Impressum"},en:{nav:"Home",h1:"Legal notice",law:"Information under § 5 DDG:",country:"Germany",contact:"Contact:",copied:"Email copied",vat:"VAT ID: none (small business under § 19 UStG)",resp:"Responsible for content under § 18 (2) MStV: Jan Grünwald",disc:"Disclaimer",c1:"Content. These pages were prepared with care. No warranty is given for accuracy, completeness or timeliness. As the provider I am responsible for my own content under § 7 (1) DDG.",c2:"Use. Use is at your own risk. The provider is not liable for damage from use or non-use, except in cases of intent or gross negligence.",terms:"Terms",t1:"1. Scope. The apps are free. Using them means you accept these terms. Paid features may be added later.",t2:"2. Licence. Private, non-commercial use only. Sharing, copying, decompiling or commercial use needs permission.",t3:"3. Warranty. The apps are provided as-is. No claim to be error-free, always available, or fit for a particular purpose.",t4:"4. Liability. Only for intent and gross negligence. Slight negligence is excluded unless life, body, health or essential duties are affected.",t5:"5. Privacy. Settings, timers and workouts stay on the device. No personal data is sent, and no usage statistics are collected.",t6:"6. Changes. These terms may change. Continued use counts as acceptance.",t7:"7. Law. German law applies, without the UN sales convention.",odr:"Dispute resolution",odr1:"The EU online dispute platform: https://ec.europa.eu/consumers/odr",odr2:"I am neither willing nor obliged to take part in dispute resolution before a consumer arbitration board (§ 36 VSBG).",rights:"All rights reserved.",copy:"Copyright © 2026 G-Tools. All rights reserved.",priv:"Privacy",legal:"Terms / Legal notice"}};
+var flags={de:'<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/>',en:'<path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/>'};
+var views={de:"0 0 5 3",en:"0 0 60 30"};
+function apply(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(function(n){n.textContent=T[lang][n.getAttribute("data-i18n")];});var f=document.querySelector("[data-flag]");f.setAttribute("viewBox",views[lang]);f.innerHTML=flags[lang];document.querySelectorAll("[data-set]").forEach(function(b){b.setAttribute("aria-current",b.getAttribute("data-set")===lang?"true":"false");});try{localStorage.setItem("jg-lang",lang);}catch(e){}}
+document.querySelector("[data-switch]").addEventListener("click",function(){apply(document.documentElement.lang==="de"?"en":"de");});
+document.querySelectorAll("[data-set]").forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-set"));});});
+document.getElementById("copy-mail").addEventListener("click",async function(){await navigator.clipboard.writeText("g-tools@gmx.net");var hint=document.getElementById("copy-mail-hint");hint.hidden=false;setTimeout(function(){hint.hidden=true;},2000);});
+var saved="de";try{saved=localStorage.getItem("jg-lang")||"de";}catch(e){}apply(saved==="en"?"en":"de");
+})();
+</script>
 </body>
 </html>
