@@ -49,7 +49,13 @@
     h2 { margin: 0 0 0.35rem; color: #ff914d; font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; }
     p { margin: 0; font-size: 1.05rem; line-height: 1.6; }
     .lead { margin-bottom: 2rem; font-size: 1.125rem; }
-    section { margin: 0 0 1.75rem; }
+    section {
+      margin: 0 0 1.25rem;
+      padding: 1.25rem 1rem 1.1rem;
+      border: 1px solid #bdbdbd;
+      border-radius: 0.6rem;
+      background: #e4e4e4;
+    }
     .app-copy p + p { margin-top: 0.75rem; }
     .note { margin-top: 0.5rem; font-size: 0.95rem; color: #333333; }
     .placeholders { display: flex; justify-content: center; gap: 0.75rem; margin-top: 0.75rem; }
@@ -67,6 +73,8 @@
     }
     footer a { color: #333333; text-decoration: none; }
     footer a:hover { color: #ff914d; }
+    footer p { margin: 0.2rem 0; }
+    .footer-links a { margin: 0 0.45rem; }
     .lang { position: relative; }
     .lang-toggle { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; line-height: 0; border-radius: 2px; }
     .lang-toggle:focus-visible { outline: 2px solid #ff914d; outline-offset: 3px; }
@@ -107,7 +115,6 @@
   <main>
     <img class="logo" src="G-Tools.png" alt="G-Tools" width="280">
     <h1>G-Tools</h1>
-    <p class="lead" data-i18n="lead">Apps von Jan Grünwald.</p>
     <section>
       <img class="app-icon" src="GymTimer.png" alt="GymTimer" width="160">
       <h2>GymTimer</h2>
@@ -139,7 +146,8 @@
     </section>
   </main>
   <footer>
-    <a href="/impressum/" data-i18n="imprint">Impressum</a>
+    <p data-i18n="copy">Copyright © 2026 G-Tools. Alle Rechte vorbehalten.</p>
+    <p class="footer-links"><a href="/datenschutz/">Datenschutzerklärung</a> <a href="/impressum/" data-i18n="legal">AGB / Impressum</a> <span aria-hidden="true">|</span> <a href="/sitemap/">Site Map</a></p>
   </footer>
   <script>
     (function () {
@@ -147,25 +155,25 @@
       var copy = {
         de: {
           "nav-home": "Start",
-          lead: "Apps von Jan Grünwald.",
+          copy: "Copyright © 2026 G-Tools. Alle Rechte vorbehalten.",
+          legal: "AGB / Impressum",
           gym1: "GymTimer hält das Training im Blick, ohne dich abzulenken.",
           gym2: "Intervalltimer, Stoppuhr, Zähler und mehrere benannte Timer laufen nebeneinander. Fürs Krafttraining legst du Pläne mit Sätzen, Wiederholungen, Gewicht und Pausen an. Nach der Einheit siehst du Dauer, Kalorien und Statistik. Töne, Vibration und eine Meldung sagen dir, wann es weitergeht. Hell oder dunkel, Deutsch oder Englisch. Alles bleibt auf deinem Gerät.",
           nutri: "NutriTimer erweitert Open Food Facts nur lesend, privat pro Konto.",
           cook: "StraightCook sammelt Rezepte.",
           garden: "Garten-Timer.",
-          note: "Werbevideo und Store-Links folgen.",
-          imprint: "Impressum"
+          note: "Werbevideo und Store-Links folgen."
         },
         en: {
           "nav-home": "Home",
-          lead: "Apps by Jan Grünwald.",
+          copy: "Copyright © 2026 G-Tools. All rights reserved.",
+          legal: "Terms / Legal notice",
           gym1: "GymTimer keeps the workout in view without distracting you.",
           gym2: "Interval timer, stopwatch, counter and several named timers run side by side. For strength training you set plans with sets, reps, weight and rests. After the session you see duration, calories and stats. Sounds, vibration and a notification tell you when to continue. Light or dark, German or English. Everything stays on your device.",
           nutri: "NutriTimer extends Open Food Facts read-only, private per account.",
           cook: "StraightCook collects recipes.",
           garden: "Garden timer.",
-          note: "Promo video and store links to follow.",
-          imprint: "Legal notice"
+          note: "Promo video and store links to follow."
         }
       };
       var flags = {
@@ -181,9 +189,8 @@
         document.querySelectorAll("[data-i18n]").forEach(function (node) {
           node.textContent = text[node.getAttribute("data-i18n")];
         });
-        var other = lang === "de" ? "en" : "de";
-        flag.setAttribute("viewBox", views[other]);
-        flag.innerHTML = flags[other];
+        flag.setAttribute("viewBox", views[lang]);
+        flag.innerHTML = flags[lang];
         toggle.setAttribute("aria-label", lang === "de" ? "Switch to English" : "Auf Deutsch wechseln");
         document.querySelectorAll("[data-set]").forEach(function (button) {
           button.setAttribute("aria-current", button.getAttribute("data-set") === lang ? "true" : "false");
