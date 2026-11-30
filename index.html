@@ -45,12 +45,158 @@
     a {
       color: #ff914d;
     }
+
+    .lang {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 2;
+    }
+
+    .lang-toggle {
+      display: block;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      line-height: 0;
+      border-radius: 2px;
+    }
+
+    .lang-toggle:focus-visible {
+      outline: 2px solid #ff914d;
+      outline-offset: 3px;
+    }
+
+    .flag {
+      display: block;
+      width: 28px;
+      height: 18px;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+    }
+
+    .lang-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.35rem);
+      right: 0;
+      min-width: 9.5rem;
+      margin: 0;
+      padding: 0.3rem;
+      list-style: none;
+      background: #ededed;
+      border-radius: 0.4rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .lang:hover .lang-menu,
+    .lang:focus-within .lang-menu {
+      display: block;
+    }
+
+    .lang-menu button {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      width: 100%;
+      padding: 0.4rem 0.5rem;
+      border: 0;
+      border-radius: 0.3rem;
+      background: transparent;
+      color: #1a1a1a;
+      font: inherit;
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .lang-menu button:hover,
+    .lang-menu button:focus-visible {
+      background: #ffffff;
+      outline: none;
+    }
+
+    .lang-menu button[aria-current="true"] {
+      color: #ff914d;
+      font-weight: 650;
+    }
+
+    .lang-menu .flag {
+      width: 22px;
+      height: 14px;
+    }
   </style>
 </head>
 <body>
+  <div class="lang">
+    <button class="lang-toggle" type="button" data-switch aria-label="Sprache wechseln">
+      <svg class="flag" viewBox="0 0 60 30" aria-hidden="true" data-flag></svg>
+    </button>
+    <ul class="lang-menu">
+      <li>
+        <button type="button" data-set="de">
+          <svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>
+          Deutsch
+        </button>
+      </li>
+      <li>
+        <button type="button" data-set="en">
+          <svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk"><path d="M0,0 h60 v30 h-60 z"/></clipPath><g clip-path="url(#uk)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#fff" stroke-width="6"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></g></svg>
+          English
+        </button>
+      </li>
+    </ul>
+  </div>
   <main>
     <h1>G-CORPORATE</h1>
-    <p>G-CORPORATE. Hier entstehen mehrere Firmen. Die App-Entwicklung liegt bei <a href="/g-tools/">G-Tools</a>.</p>
+    <p data-de="G-CORPORATE. Hier entstehen mehrere Firmen. Die App-Entwicklung liegt bei " data-en="G-CORPORATE. Several companies are taking shape here. App development sits with ">G-CORPORATE. Hier entstehen mehrere Firmen. Die App-Entwicklung liegt bei <a href="/g-tools/">G-Tools</a>.</p>
   </main>
+  <script>
+    (function () {
+      var key = "jg-lang";
+      var flags = {
+        de: '<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/>',
+        en: '<clipPath id="uk-btn"><path d="M0,0 h60 v30 h-60 z"/></clipPath><g clip-path="url(#uk-btn)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#fff" stroke-width="6"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></g>'
+      };
+      var views = { de: "0 0 5 3", en: "0 0 60 30" };
+      var flag = document.querySelector("[data-flag]");
+      var toggle = document.querySelector("[data-switch]");
+
+      function apply(lang) {
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-de]").forEach(function (node) {
+          var link = node.querySelector("a");
+          node.textContent = node.getAttribute("data-" + lang);
+          if (link) {
+            node.appendChild(document.createTextNode(""));
+            node.appendChild(link);
+            node.appendChild(document.createTextNode("."));
+          }
+        });
+        var other = lang === "de" ? "en" : "de";
+        flag.setAttribute("viewBox", views[other]);
+        flag.innerHTML = flags[other];
+        toggle.setAttribute("aria-label", lang === "de" ? "Switch to English" : "Auf Deutsch wechseln");
+        document.querySelectorAll("[data-set]").forEach(function (button) {
+          button.setAttribute("aria-current", button.getAttribute("data-set") === lang ? "true" : "false");
+        });
+        try { localStorage.setItem(key, lang); } catch (e) {}
+      }
+
+      toggle.addEventListener("click", function () {
+        apply(document.documentElement.lang === "de" ? "en" : "de");
+      });
+      document.querySelectorAll("[data-set]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          apply(button.getAttribute("data-set"));
+        });
+      });
+
+      var saved = "de";
+      try { saved = localStorage.getItem(key) || "de"; } catch (e) {}
+      apply(saved === "en" ? "en" : "de");
+    })();
+  </script>
 </body>
 </html>
