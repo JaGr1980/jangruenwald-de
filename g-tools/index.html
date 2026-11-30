@@ -1,210 +1,96 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jan Grünwald - G-Tools</title>
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <style>
-    html, body { margin: 0; min-height: 100%; }
-    body {
-      min-height: 100vh;
-      background: #D9D9D9;
-      color: #1a1a1a;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.85rem 1.25rem;
-    }
-    nav { display: flex; gap: 1.25rem; }
-    nav a {
-      color: #1a1a1a;
-      text-decoration: none;
-      font-size: 1rem;
-    }
-    nav a[aria-current="page"],
-    nav a:hover { color: #ff914d; }
-    main {
-      flex: 1;
-      width: min(40rem, calc(100% - 2.5rem));
-      margin: 0 auto;
-      padding: 1.5rem 0 2.5rem;
-      text-align: center;
-    }
-    h1 {
-      position: absolute;
-      width: 1px; height: 1px;
-      padding: 0; margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap; border: 0;
-    }
-    .logo { display: block; width: 280px; max-width: 100%; height: auto; margin: 0 auto 1.25rem; }
-    h2 { margin: 0 0 0.35rem; color: #ff914d; font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; }
-    p { margin: 0; font-size: 1.05rem; line-height: 1.6; }
-    .lead { margin-bottom: 2rem; font-size: 1.125rem; }
-    section {
-      margin: 0 0 1.25rem;
-      padding: 1.25rem 1rem 1.1rem;
-      border: 1px solid #bdbdbd;
-      border-radius: 0.6rem;
-      background: #e4e4e4;
-    }
-    .app-copy p + p { margin-top: 0.75rem; }
-    .note { margin-top: 0.5rem; font-size: 0.95rem; color: #333333; }
-    .placeholders { display: flex; justify-content: center; gap: 0.75rem; margin-top: 0.75rem; }
-    .slot {
-      min-width: 6.5rem; padding: 0.55rem 0.9rem;
-      border: 1px dashed #ff914d; border-radius: 0.4rem;
-      color: #ff914d; font-size: 0.95rem;
-    }
-    .app-icon { display: block; width: 160px; max-width: 160px; height: auto; margin: 0 auto 0.75rem; }
-    footer {
-      padding: 1rem 1.25rem 1.25rem;
-      text-align: center;
-      font-size: 0.9rem;
-      color: #333333;
-    }
-    footer a { color: #333333; text-decoration: none; }
-    footer a:hover { color: #ff914d; }
-    footer p { margin: 0.2rem 0; }
-    .footer-links a { margin: 0 0.45rem; }
-    .lang { position: relative; }
-    .lang-toggle { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; line-height: 0; border-radius: 2px; }
-    .lang-toggle:focus-visible { outline: 2px solid #ff914d; outline-offset: 3px; }
-    .flag { display: block; width: 28px; height: 18px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18); }
-    .lang-menu {
-      display: none; position: absolute; top: calc(100% + 0.35rem); right: 0;
-      min-width: 9.5rem; margin: 0; padding: 0.3rem; list-style: none;
-      background: #ededed; border-radius: 0.4rem; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-    }
-    .lang:hover .lang-menu, .lang:focus-within .lang-menu { display: block; }
-    .lang-menu button {
-      display: flex; align-items: center; gap: 0.55rem; width: 100%;
-      padding: 0.4rem 0.5rem; border: 0; border-radius: 0.3rem;
-      background: transparent; color: #1a1a1a; font: inherit; font-size: 0.95rem;
-      text-align: left; cursor: pointer;
-    }
-    .lang-menu button:hover, .lang-menu button:focus-visible { background: #fff; outline: none; }
-    .lang-menu button[aria-current="true"] { color: #ff914d; font-weight: 650; }
-    .lang-menu .flag { width: 22px; height: 14px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jan Grünwald - G-Tools</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;background:#D9D9D9;color:#1a1a1a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;background:#cfcfcf;border-bottom:1px solid #bdbdbd}
+nav{display:flex}nav a{color:#1a1a1a;text-decoration:none;font-size:1rem;padding:.85rem 1.15rem}nav a+a{border-left:1px solid #b5b5b5}nav a:hover,nav a[aria-current="page"]{background:#ff914d;color:#1a1a1a}
+.lang{margin-right:1rem;position:relative}
+main{flex:1;width:min(40rem,calc(100% - 2.5rem));margin:0 auto;padding:1.5rem 0 2.5rem;text-align:center}
+h1{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.logo{display:block;width:280px;max-width:100%;height:auto;margin:0 auto 1.25rem}
+h2{margin:0 0 .35rem;color:#ff914d;font-size:1.35rem;font-weight:650}
+p{margin:0;font-size:1.05rem;line-height:1.6}
+section{margin:0 0 1.25rem;padding:1.25rem 1rem 1.1rem;border:1px solid #bdbdbd;border-radius:.6rem;background:#e4e4e4}
+.app-copy p+p{margin-top:.75rem}
+.note{margin-top:.5rem;font-size:.95rem;color:#333}
+.placeholders{display:flex;justify-content:center;gap:.75rem;margin-top:.75rem}
+.slot{min-width:6.5rem;padding:.55rem .9rem;border:1px dashed #ff914d;border-radius:.4rem;color:#ff914d}
+.app-icon{display:block;width:160px;max-width:160px;height:auto;margin:0 auto .75rem}
+footer{padding:1rem 1.25rem 1.25rem;text-align:center;font-size:.9rem;color:#333;border-top:1px solid #bdbdbd}
+footer a{color:#333;text-decoration:none}footer a:hover{color:#ff914d}footer p{margin:.2rem 0}.footer-links a{margin:0 .45rem}
+.lang-toggle{display:block;padding:0;border:0;background:transparent;cursor:pointer;line-height:0}
+.flag{display:block;width:28px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.lang-menu{display:none;position:absolute;top:calc(100% + .35rem);right:0;min-width:9.5rem;margin:0;padding:.3rem;list-style:none;background:#ededed;border-radius:.4rem}
+.lang:hover .lang-menu,.lang:focus-within .lang-menu{display:block}
+.lang-menu button{display:flex;align-items:center;gap:.55rem;width:100%;padding:.4rem .5rem;border:0;background:transparent;color:#1a1a1a;font:inherit;text-align:left;cursor:pointer}
+.lang-menu button[aria-current="true"]{color:#ff914d;font-weight:650}.lang-menu .flag{width:22px;height:14px}
+</style>
 </head>
 <body>
-  <header>
-    <nav>
-      <a href="/" data-i18n="nav-home">Start</a>
-      <a href="/g-tools/" aria-current="page">G-Tools</a>
-    </nav>
-    <div class="lang">
-      <button class="lang-toggle" type="button" data-switch aria-label="Sprache wechseln">
-        <svg class="flag" viewBox="0 0 60 30" aria-hidden="true" data-flag></svg>
-      </button>
-      <ul class="lang-menu">
-        <li><button type="button" data-set="de"><svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>Deutsch</button></li>
-        <li><button type="button" data-set="en"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk"><path d="M0,0 h60 v30 h-60 z"/></clipPath><g clip-path="url(#uk)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#fff" stroke-width="6"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></g></svg>English</button></li>
-      </ul>
-    </div>
-  </header>
-  <main>
-    <img class="logo" src="G-Tools.png" alt="G-Tools" width="280">
-    <h1>G-Tools</h1>
-    <section>
-      <img class="app-icon" src="GymTimer.png" alt="GymTimer" width="160">
-      <h2>GymTimer</h2>
-      <div class="app-copy">
-        <p data-i18n="gym1">GymTimer hält das Training im Blick, ohne dich abzulenken.</p>
-        <p data-i18n="gym2">Intervalltimer, Stoppuhr, Zähler und mehrere benannte Timer laufen nebeneinander. Fürs Krafttraining legst du Pläne mit Sätzen, Wiederholungen, Gewicht und Pausen an. Nach der Einheit siehst du Dauer, Kalorien und Statistik. Töne, Vibration und eine Meldung sagen dir, wann es weitergeht. Hell oder dunkel, Deutsch oder Englisch. Alles bleibt auf deinem Gerät.</p>
-      </div>
-      <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
-      <div class="placeholders"><div class="slot">Video</div><div class="slot">Stores</div></div>
-    </section>
-    <section>
-      <img class="app-icon" src="NutriTimer.png" alt="NutriTimer" width="160">
-      <h2>NutriTimer</h2>
-      <p data-i18n="nutri">NutriTimer erweitert Open Food Facts nur lesend, privat pro Konto.</p>
-      <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
-      <div class="placeholders"><div class="slot">Video</div><div class="slot">Stores</div></div>
-    </section>
-    <section>
-      <h2>StraightCook</h2>
-      <p data-i18n="cook">StraightCook sammelt Rezepte.</p>
-      <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
-      <div class="placeholders"><div class="slot">Video</div><div class="slot">Stores</div></div>
-    </section>
-    <section>
-      <h2>Time2Garden</h2>
-      <p data-i18n="garden">Garten-Timer.</p>
-      <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
-      <div class="placeholders"><div class="slot">Video</div><div class="slot">Stores</div></div>
-    </section>
-  </main>
-  <footer>
-    <p data-i18n="copy">Copyright © 2026 G-Tools. Alle Rechte vorbehalten.</p>
-    <p class="footer-links"><a href="/datenschutz/">Datenschutzerklärung</a> <a href="/impressum/" data-i18n="legal">AGB / Impressum</a> <span aria-hidden="true">|</span> <a href="/sitemap/">Site Map</a></p>
-  </footer>
-  <script>
-    (function () {
-      var key = "jg-lang";
-      var copy = {
-        de: {
-          "nav-home": "Start",
-          copy: "Copyright © 2026 G-Tools. Alle Rechte vorbehalten.",
-          legal: "AGB / Impressum",
-          gym1: "GymTimer hält das Training im Blick, ohne dich abzulenken.",
-          gym2: "Intervalltimer, Stoppuhr, Zähler und mehrere benannte Timer laufen nebeneinander. Fürs Krafttraining legst du Pläne mit Sätzen, Wiederholungen, Gewicht und Pausen an. Nach der Einheit siehst du Dauer, Kalorien und Statistik. Töne, Vibration und eine Meldung sagen dir, wann es weitergeht. Hell oder dunkel, Deutsch oder Englisch. Alles bleibt auf deinem Gerät.",
-          nutri: "NutriTimer erweitert Open Food Facts nur lesend, privat pro Konto.",
-          cook: "StraightCook sammelt Rezepte.",
-          garden: "Garten-Timer.",
-          note: "Werbevideo und Store-Links folgen."
-        },
-        en: {
-          "nav-home": "Home",
-          copy: "Copyright © 2026 G-Tools. All rights reserved.",
-          legal: "Terms / Legal notice",
-          gym1: "GymTimer keeps the workout in view without distracting you.",
-          gym2: "Interval timer, stopwatch, counter and several named timers run side by side. For strength training you set plans with sets, reps, weight and rests. After the session you see duration, calories and stats. Sounds, vibration and a notification tell you when to continue. Light or dark, German or English. Everything stays on your device.",
-          nutri: "NutriTimer extends Open Food Facts read-only, private per account.",
-          cook: "StraightCook collects recipes.",
-          garden: "Garden timer.",
-          note: "Promo video and store links to follow."
-        }
-      };
-      var flags = {
-        de: '<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/>',
-        en: '<clipPath id="uk-btn"><path d="M0,0 h60 v30 h-60 z"/></clipPath><g clip-path="url(#uk-btn)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#fff" stroke-width="6"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></g>'
-      };
-      var views = { de: "0 0 5 3", en: "0 0 60 30" };
-      var flag = document.querySelector("[data-flag]");
-      var toggle = document.querySelector("[data-switch]");
-      function apply(lang) {
-        var text = copy[lang];
-        document.documentElement.lang = lang;
-        document.querySelectorAll("[data-i18n]").forEach(function (node) {
-          node.textContent = text[node.getAttribute("data-i18n")];
-        });
-        flag.setAttribute("viewBox", views[lang]);
-        flag.innerHTML = flags[lang];
-        toggle.setAttribute("aria-label", lang === "de" ? "Switch to English" : "Auf Deutsch wechseln");
-        document.querySelectorAll("[data-set]").forEach(function (button) {
-          button.setAttribute("aria-current", button.getAttribute("data-set") === lang ? "true" : "false");
-        });
-        try { localStorage.setItem(key, lang); } catch (e) {}
-      }
-      toggle.addEventListener("click", function () { apply(document.documentElement.lang === "de" ? "en" : "de"); });
-      document.querySelectorAll("[data-set]").forEach(function (button) {
-        button.addEventListener("click", function () { apply(button.getAttribute("data-set")); });
-      });
-      var saved = "de";
-      try { saved = localStorage.getItem(key) || "de"; } catch (e) {}
-      apply(saved === "en" ? "en" : "de");
-    })();
-  </script>
+<header>
+<nav><a href="/" data-i18n="nav-home">Start</a><a href="/g-tools/" aria-current="page">G-Tools</a></nav>
+<div class="lang"><button class="lang-toggle" type="button" data-switch aria-label="Sprache wechseln"><svg class="flag" viewBox="0 0 5 3" data-flag></svg></button>
+<ul class="lang-menu">
+<li><button type="button" data-set="de"><svg class="flag" viewBox="0 0 5 3"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>Deutsch</button></li>
+<li><button type="button" data-set="en"><svg class="flag" viewBox="0 0 60 30"><path d="M0,0 h60 v30 h-60 z" fill="#012169"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></svg>English</button></li>
+</ul></div>
+</header>
+<main>
+<img class="logo" src="G-Tools.png" alt="G-Tools" width="280">
+<h1>G-Tools</h1>
+<section>
+<img class="app-icon" src="GymTimer.png" alt="GymTimer" width="160">
+<h2>GymTimer</h2>
+<div class="app-copy">
+<p data-i18n="gym1">GymTimer hält das Training im Blick, ohne dich abzulenken.</p>
+<p data-i18n="gym2">Intervalltimer, Stoppuhr, Zähler und mehrere benannte Timer laufen nebeneinander. Fürs Krafttraining legst du Pläne mit Sätzen, Wiederholungen, Gewicht und Pausen an. Nach der Einheit siehst du Dauer, Kalorien und Statistik. Töne, Vibration und eine Meldung sagen dir, wann es weitergeht. Hell oder dunkel, Deutsch oder Englisch. Alles bleibt auf deinem Gerät.</p>
+</div>
+<p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
+<div class="placeholders"><div class="slot">Video</div><div class="slot">Stores</div></div>
+</section>
+<section>
+<img class="app-icon" src="NutriTimer.png" alt="NutriTimer" width="160">
+<h2>NutriTimer</h2>
+<p data-i18n="nutri">NutriTimer erweitert Open Food Facts nur lesend, privat pro Konto.</p>
+<p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
+<div class="placeholders"><div class="slot">Video</div><div class="slot">Stores</div></div>
+</section>
+<section>
+<h2>StraightCook</h2>
+<p data-i18n="cook">StraightCook sammelt Rezepte.</p>
+<p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
+<div class="placeholders"><div class="slot">Video</div><div class="slot">Stores</div></div>
+</section>
+<section>
+<h2>Time2Garden</h2>
+<p data-i18n="garden">Garten-Timer.</p>
+<p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
+<div class="placeholders"><div class="slot">Video</div><div class="slot">Stores</div></div>
+</section>
+</main>
+<footer>
+<p data-i18n="copy">Copyright © 2026 G-Tools. Alle Rechte vorbehalten.</p>
+<p class="footer-links"><a href="/datenschutz/">Datenschutzerklärung</a> <a href="/impressum/" data-i18n="legal">AGB / Impressum</a> | <a href="/sitemap/">Site Map</a></p>
+</footer>
+<script>
+(function(){
+var key="jg-lang";
+var copy={de:{"nav-home":"Start",copy:"Copyright © 2026 G-Tools. Alle Rechte vorbehalten.",legal:"AGB / Impressum",gym1:"GymTimer hält das Training im Blick, ohne dich abzulenken.",gym2:"Intervalltimer, Stoppuhr, Zähler und mehrere benannte Timer laufen nebeneinander. Fürs Krafttraining legst du Pläne mit Sätzen, Wiederholungen, Gewicht und Pausen an. Nach der Einheit siehst du Dauer, Kalorien und Statistik. Töne, Vibration und eine Meldung sagen dir, wann es weitergeht. Hell oder dunkel, Deutsch oder Englisch. Alles bleibt auf deinem Gerät.",nutri:"NutriTimer erweitert Open Food Facts nur lesend, privat pro Konto.",cook:"StraightCook sammelt Rezepte.",garden:"Garten-Timer.",note:"Werbevideo und Store-Links folgen."},en:{"nav-home":"Home",copy:"Copyright © 2026 G-Tools. All rights reserved.",legal:"Terms / Legal notice",gym1:"GymTimer keeps the workout in view without distracting you.",gym2:"Interval timer, stopwatch, counter and several named timers run side by side. For strength training you set plans with sets, reps, weight and rests. After the session you see duration, calories and stats. Sounds, vibration and a notification tell you when to continue. Light or dark, German or English. Everything stays on your device.",nutri:"NutriTimer extends Open Food Facts read-only, private per account.",cook:"StraightCook collects recipes.",garden:"Garden timer.",note:"Promo video and store links to follow."}};
+var flags={de:'<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/>',en:'<path d="M0,0 h60 v30 h-60 z" fill="#012169"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/>'};
+var views={de:"0 0 5 3",en:"0 0 60 30"};
+var flag=document.querySelector("[data-flag]");
+var toggle=document.querySelector("[data-switch]");
+function apply(lang){var text=copy[lang];document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(function(n){n.textContent=text[n.getAttribute("data-i18n")];});flag.setAttribute("viewBox",views[lang]);flag.innerHTML=flags[lang];toggle.setAttribute("aria-label",lang==="de"?"Switch to English":"Auf Deutsch wechseln");document.querySelectorAll("[data-set]").forEach(function(b){b.setAttribute("aria-current",b.getAttribute("data-set")===lang?"true":"false");});try{localStorage.setItem(key,lang);}catch(e){}}
+toggle.addEventListener("click",function(){apply(document.documentElement.lang==="de"?"en":"de");});
+document.querySelectorAll("[data-set]").forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-set"));});});
+var saved="de";try{saved=localStorage.getItem(key)||"de";}catch(e){}apply(saved==="en"?"en":"de");
+})();
+</script>
 </body>
 </html>
