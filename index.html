@@ -48,6 +48,8 @@
     footer { padding: 1rem 1.25rem 1.25rem; text-align: center; font-size: 0.9rem; }
     footer a { color: #333333; text-decoration: none; }
     footer a:hover { color: #ff914d; }
+    footer p { margin: 0.2rem 0; }
+    .footer-links a { margin: 0 0.45rem; }
     .lang { position: relative; }
     .lang-toggle { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; line-height: 0; border-radius: 2px; }
     .lang-toggle:focus-visible { outline: 2px solid #ff914d; outline-offset: 3px; }
@@ -90,12 +92,13 @@
     <p data-de="G-CORPORATE. Hier entstehen mehrere Firmen. Die App-Entwicklung liegt bei " data-en="G-CORPORATE. Several companies are taking shape here. App development sits with ">G-CORPORATE. Hier entstehen mehrere Firmen. Die App-Entwicklung liegt bei <a href="/g-tools/">G-Tools</a>.</p>
   </main>
   <footer>
-    <a href="/impressum/" data-i18n="imprint">Impressum</a>
+    <p data-i18n="copy">Copyright © 2026 G-Tools. Alle Rechte vorbehalten.</p>
+    <p class="footer-links"><a href="/datenschutz/">Datenschutzerklärung</a> <a href="/impressum/" data-i18n="legal">AGB / Impressum</a> <span aria-hidden="true">|</span> <a href="/sitemap/">Site Map</a></p>
   </footer>
   <script>
     (function () {
       var key = "jg-lang";
-      var extra = { de: { "nav-home": "Start", imprint: "Impressum" }, en: { "nav-home": "Home", imprint: "Legal notice" } };
+      var extra = { de: { "nav-home": "Start", copy: "Copyright © 2026 G-Tools. Alle Rechte vorbehalten.", legal: "AGB / Impressum" }, en: { "nav-home": "Home", copy: "Copyright © 2026 G-Tools. All rights reserved.", legal: "Terms / Legal notice" } };
       var flags = {
         de: '<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/>',
         en: '<clipPath id="uk-btn"><path d="M0,0 h60 v30 h-60 z"/></clipPath><g clip-path="url(#uk-btn)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#fff" stroke-width="6"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></g>'
@@ -113,9 +116,8 @@
         document.querySelectorAll("[data-i18n]").forEach(function (node) {
           node.textContent = extra[lang][node.getAttribute("data-i18n")];
         });
-        var other = lang === "de" ? "en" : "de";
-        flag.setAttribute("viewBox", views[other]);
-        flag.innerHTML = flags[other];
+        flag.setAttribute("viewBox", views[lang]);
+        flag.innerHTML = flags[lang];
         toggle.setAttribute("aria-label", lang === "de" ? "Switch to English" : "Auf Deutsch wechseln");
         document.querySelectorAll("[data-set]").forEach(function (button) {
           button.setAttribute("aria-current", button.getAttribute("data-set") === lang ? "true" : "false");
