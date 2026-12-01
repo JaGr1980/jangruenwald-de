@@ -19,7 +19,7 @@
     <div class="lang"><button class="lang-toggle" type="button" data-switch><svg class="flag" data-flag viewBox="0 0 5 3"></svg></button>
       <ul class="lang-menu">
         <li><button type="button" data-set="de"><svg class="flag" viewBox="0 0 5 3"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>Deutsch</button></li>
-        <li><button type="button" data-set="en"><svg class="flag" viewBox="0 0 60 30"><path d="M0,0 h60 v30 h-60 z" fill="#012169"/></svg>English</button></li>
+        <li><button type="button" data-set="en"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk"><path d="M0,0 h60 v30 h-60 z"/></clipPath><g clip-path="url(#uk)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#fff" stroke-width="6"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></g></svg>English</button></li>
       </ul>
     </div>
     <div class="settings">
@@ -47,7 +47,7 @@
         de: { nav: "Start", settings: "Einstellungen", home: "Start", legal: "Impressum", priv: "Datenschutzerklärung", copy: "Copyright © 2026 G-Tools. Alle Rechte vorbehalten." },
         en: { nav: "Home", settings: "Settings", home: "Home", legal: "Legal notice", priv: "Privacy", copy: "Copyright © 2026 G-Tools. All rights reserved." }
       };
-      var flags = { de: '<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/>', en: '<path d="M0,0 h60 v30 h-60 z" fill="#012169"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/>' };
+      var flags = { de: '<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/>', en: '<clipPath id="uk-btn"><path d="M0,0 h60 v30 h-60 z"/></clipPath><g clip-path="url(#uk-btn)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#fff" stroke-width="6"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></g>' };
       var views = { de: "0 0 5 3", en: "0 0 60 30" };
       function apply(lang) {
         document.documentElement.lang = lang;
