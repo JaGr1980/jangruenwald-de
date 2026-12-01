@@ -5,7 +5,8 @@
     else document.documentElement.removeAttribute("data-theme");
     var button = document.querySelector("[data-theme-toggle]");
     if (button) {
-      button.textContent = theme === "dark" ? "Hell" : "Dunkel";
+      var en = document.documentElement.lang === "en";
+      button.textContent = theme === "dark" ? (en ? "Light" : "Hell") : (en ? "Dark" : "Dunkel");
       button.setAttribute("aria-label", theme === "dark" ? "Hellen Modus einschalten" : "Dunklen Modus einschalten");
     }
     try { localStorage.setItem(key, theme); } catch (e) {}
