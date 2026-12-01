@@ -23,7 +23,7 @@
       </ul>
     </div>
     <div class="settings">
-      <button type="button" class="settings-toggle" data-i18n="settings">Einstellungen</button>
+      <button type="button" class="settings-toggle" aria-label="Einstellungen"><svg class="settings-icon" viewBox="0 0 22 18" aria-hidden="true"><path d="M3 3.5h16M3 9h16M3 14.5h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <ul class="settings-menu"><li><button type="button" data-theme-toggle>Dunkel</button></li></ul>
     </div>
     </div>
@@ -52,6 +52,7 @@
       function apply(lang) {
         document.documentElement.lang = lang;
         document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = T[lang][n.getAttribute("data-i18n")]; });
+        document.querySelector(".settings-toggle").setAttribute("aria-label", T[lang].settings);
         var f = document.querySelector("[data-flag]"); f.setAttribute("viewBox", views[lang]); f.innerHTML = flags[lang];
         document.querySelectorAll("[data-set]").forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-set") === lang ? "true" : "false"); });
         try { localStorage.setItem("jg-lang", lang); } catch (e) {}
