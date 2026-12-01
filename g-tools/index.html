@@ -15,9 +15,28 @@
     main p { margin: 0; }
     section { margin: 0 0 1.25rem; padding: 1.25rem 1rem 1.1rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--card); }
     .app-copy p + p { margin-top: 0.75rem; }
-    .note { margin-top: 0.5rem; color: var(--muted); }
-    .placeholders { display: flex; justify-content: center; gap: 0.75rem; margin-top: 0.75rem; }
-    .slot { min-width: 6.5rem; padding: 0.55rem 0.9rem; border: 1px dashed var(--orange); border-radius: 0.4rem; color: var(--orange); font-size: 0.95rem; }
+    .placeholders { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+    .slot { box-sizing: content-box; min-width: 6.5rem; padding: 0.55rem 0.9rem; border: 1px dashed var(--orange); border-radius: 0.4rem; color: var(--orange); font-size: 0.95rem; line-height: normal; text-align: center; }
+    button.slot { appearance: none; margin: 0; font: inherit; font-size: 0.95rem; line-height: normal; background: transparent; cursor: pointer; }
+    button.slot:hover, button.slot:focus-visible { background: var(--orange); color: #1a1a1a; border-style: solid; }
+    button.slot:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .gallery { padding: 0; border: 0; background: transparent; color: var(--ink); }
+    .gallery[open] { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 1rem; }
+    .gallery::backdrop { background: rgba(0, 0, 0, 0.55); }
+    .gallery-panel { position: relative; width: min(36rem, 100%); max-height: calc(100vh - 2rem); overflow: auto; padding: 1.35rem 1rem 1.15rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--card); color: var(--ink); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28); }
+    .gallery-close { position: absolute; top: 0.4rem; right: 0.4rem; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 0.4rem; background: transparent; color: var(--ink); cursor: pointer; }
+    .gallery-close svg { display: block; width: 1rem; height: 1rem; }
+    .gallery-close:hover, .gallery-close:focus-visible { background: var(--orange-soft); color: #1a1a1a; }
+    .gallery-close:focus-visible, .gallery-nav:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .gallery-title { margin: 0 2.2rem 0.85rem; color: #ff914d; font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.25; text-align: center; }
+    .gallery-stage { display: flex; align-items: center; justify-content: center; gap: 0.65rem; }
+    .gallery-view { flex: 1 1 auto; min-width: 0; text-align: center; }
+    .gallery-empty { margin: 0; color: var(--muted); text-align: center; }
+    .gallery-img { display: inline-block; vertical-align: middle; width: auto; height: auto; max-width: 100%; max-height: min(68vh, 32rem); object-fit: contain; }
+    .gallery-nav { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px dashed var(--orange); border-radius: 0.4rem; background: transparent; color: var(--orange); cursor: pointer; }
+    .gallery-nav svg { display: block; width: 1.25rem; height: 1.25rem; }
+    .gallery-nav:hover, .gallery-nav:focus-visible { background: var(--orange); color: #1a1a1a; border-style: solid; }
+    .gallery [hidden] { display: none !important; }
     .plan { margin: 0 0 1.5rem; }
     .unreleased { margin-top: 0.75rem; font-weight: 650; letter-spacing: 0.03em; color: #F7525F; }
     .release { margin-top: 0.35rem; }
@@ -42,7 +61,7 @@
       </ul>
     </div>
     <div class="settings">
-      <button type="button" class="settings-toggle" data-i18n="settings">Einstellungen</button>
+      <button type="button" class="settings-toggle" aria-label="Einstellungen"><svg class="settings-icon" viewBox="0 0 22 18" aria-hidden="true"><path d="M3 3.5h16M3 9h16M3 14.5h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <ul class="settings-menu"><li><button type="button" data-theme-toggle>Dunkel</button></li></ul>
     </div>
     </div>
@@ -59,8 +78,7 @@
         <p class="release" data-i18n="gym-rel">Geplantes Release: Dezember 2026</p>
         <p class="pending" data-i18n="gym2">Intervalltimer, Stoppuhr, Zähler und mehrere benannte Timer laufen nebeneinander. Fürs Krafttraining legst du Pläne mit Sätzen, Wiederholungen, Gewicht und Pausen an. Nach der Einheit siehst du Dauer, Kalorien und Statistik. Töne, Vibration und eine Meldung sagen dir, wann es weitergeht. Hell oder dunkel, Deutsch oder Englisch. Alles bleibt auf deinem Gerät.</p>
       </div>
-      <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
-      <div class="placeholders"><div class="slot">Video</div><div class="slot">Stores</div></div>
+      <div class="placeholders"><button type="button" class="slot" data-pictures="gymtimer" data-i18n="pictures" aria-haspopup="dialog" aria-controls="pictures-dialog">Bilder</button><button type="button" class="slot" data-video="gymtimer" data-i18n="video" aria-haspopup="dialog" aria-controls="pictures-dialog">Video</button><button type="button" class="slot" data-stores="gymtimer" data-i18n="stores" aria-haspopup="dialog" aria-controls="pictures-dialog">Stores</button></div>
     </section>
     <section>
       <img class="app-icon" src="NutriTimer.png" alt="NutriTimer" width="160">
@@ -71,8 +89,7 @@
         <p class="release" data-i18n="nutri-rel">Geplantes Release: Januar 2027</p>
         <p class="pending" data-i18n="nutri2">Kein Zauber, nur deine Daten. Trag Mahlzeiten ein, wie du isst: einzeln oder als Menü. Barcode, Suche, Favoriten, Verlauf oder von Hand. Gramm, Milliliter oder Stück, auch 1/4 und 1/2. Wasser zum Tee dazu, Uhrzeit dazu, Menü benennen und mit dem Stern merken. Nährwerte siehst du sofort: Kalorien, Eiweiß, Kohlenhydrate, Zucker, Fett, Salz, Ballaststoffe und Alkohol. Die Übersicht zeigt den Tag gegen dein Ziel. Liegt ein Wert darüber, bleibt der Balken voll und eine Linie markiert das Ziel. Training hebt das Kalorienziel um die verbrannten Kalorien an. Fastenfenster und Unverträglichkeiten erinnern dich, bevor etwas in der Liste landet. Gewicht, BMI und Tagesbedarf stehen im Profil. Die Statistik zeigt 7 und 30 Tage, Serien und deine häufigsten Lebensmittel. Das Training kennt über 30 Sportarten, schätzt die Kalorien aus deinem Gewicht und zeigt den Monat als Raster oder Heatmap. Einträge bleiben auf dem Handy. Produktdaten kommen von Open Food Facts. Deutsch und Englisch.</p>
       </div>
-      <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
-      <div class="placeholders"><div class="slot">Video</div><div class="slot">Stores</div></div>
+      <div class="placeholders"><button type="button" class="slot" data-pictures="nutritimer" data-i18n="pictures" aria-haspopup="dialog" aria-controls="pictures-dialog">Bilder</button><button type="button" class="slot" data-video="nutritimer" data-i18n="video" aria-haspopup="dialog" aria-controls="pictures-dialog">Video</button><button type="button" class="slot" data-stores="nutritimer" data-i18n="stores" aria-haspopup="dialog" aria-controls="pictures-dialog">Stores</button></div>
     </section>
     <section>
       <h2>StraightCook</h2>
@@ -82,8 +99,7 @@
         <p class="release" data-i18n="cook-rel">Geplantes Release: Februar 2027</p>
         <p class="pending" data-i18n="cook2">Du suchst ein Gericht oder kochst mit dem, was da ist. Die App liefert das Rezept als Zeitstrahl: jede Zutat steht an dem Schritt, in dem sie drankommt. Kein Blogtext, keine Liste quer über dem Rezept. Suchen. Zwei Wege. „Welches Gericht möchtest du kochen?“ grenzt ein: Küche, Ernährung, Schwerpunkt, Charakter, Basis. de filtert die Liste auf das, was mit de beginnt. „Welche Zutaten hast du da?“ wächst Zeile für Zeile, Einträge lassen sich wieder rausnehmen. Ab drei Zutaten kommen Vorschläge. Kochen. Kurze Schritte, große Schrift, Zutaten direkt darüber. Eine Zeile reicht als Überblick, der Ablauf bleibt in der Kochreihenfolge. Planen. Freitag, Samstag, Sonntag. Daraus eine Einkaufsliste, gleiche Zutaten zusammengefasst, mit Häkchen. StraightCook ist die ruhige Koch-App neben GymTimer und NutriTimer. Ton und Gold, wenig Farbe, viel Text zum Lesen in der Küche.</p>
       </div>
-      <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
-      <div class="placeholders"><div class="slot">Video</div><div class="slot">Stores</div></div>
+      <div class="placeholders"><button type="button" class="slot" data-pictures="straightcook" data-i18n="pictures" aria-haspopup="dialog" aria-controls="pictures-dialog">Bilder</button><button type="button" class="slot" data-video="straightcook" data-i18n="video" aria-haspopup="dialog" aria-controls="pictures-dialog">Video</button><button type="button" class="slot" data-stores="straightcook" data-i18n="stores" aria-haspopup="dialog" aria-controls="pictures-dialog">Stores</button></div>
     </section>
     <section>
       <h2>Time2Garden</h2>
@@ -92,14 +108,39 @@
         <p class="unreleased">NOT RELEASED YET!!!</p>
         <p class="release" data-i18n="garden-rel">Geplantes Release: Februar 2027</p>
       </div>
-      <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
-      <div class="placeholders"><div class="slot">Video</div><div class="slot">Stores</div></div>
+      <div class="placeholders"><button type="button" class="slot" data-pictures="time2garden" data-i18n="pictures" aria-haspopup="dialog" aria-controls="pictures-dialog">Bilder</button><button type="button" class="slot" data-video="time2garden" data-i18n="video" aria-haspopup="dialog" aria-controls="pictures-dialog">Video</button><button type="button" class="slot" data-stores="time2garden" data-i18n="stores" aria-haspopup="dialog" aria-controls="pictures-dialog">Stores</button></div>
     </section>
   </main>
   <footer>
     <p data-i18n="copy">Copyright © 2026 G-Tools. Alle Rechte vorbehalten.</p>
     <p class="footer-links"><a href="/datenschutz/">Datenschutzerklärung</a><a href="/impressum/" data-i18n="legal">Impressum</a><a href="/sitemap/">Site Map</a></p>
   </footer>
+  <dialog class="gallery" id="pictures-dialog" aria-labelledby="gallery-title">
+    <div class="gallery-panel">
+      <button type="button" class="gallery-close" data-i18n-label="pictures-close" aria-label="Schließen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 3.2 12.8 12.8M12.8 3.2 3.2 12.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <p class="gallery-title" id="gallery-title"></p>
+      <div class="gallery-stage">
+        <button type="button" class="gallery-nav gallery-prev" data-i18n-label="pictures-prev" aria-label="Vorheriges Bild" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="gallery-view">
+          <p class="gallery-empty" hidden>Noch keine Bilder.</p>
+          <img class="gallery-img" alt="" hidden>
+        </div>
+        <button type="button" class="gallery-nav gallery-next" data-i18n-label="pictures-next" aria-label="Nächstes Bild" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <span hidden data-i18n="pictures-empty">Noch keine Bilder.</span>
+    <span hidden data-i18n="video-empty">Noch kein Video.</span>
+    <span hidden data-i18n="stores-empty">Noch keine Stores.</span>
+  </dialog>
+  <!-- Picture paths per app, relative to this page. Example: "gymtimer/01.png", and the same for nutritimer, straightcook, time2garden. -->
+  <script type="application/json" id="app-pictures">
+  {
+    "gymtimer": [],
+    "nutritimer": [],
+    "straightcook": [],
+    "time2garden": []
+  }
+  </script>
   <script>
     (function () {
       var key = "jg-lang";
@@ -123,7 +164,15 @@
           cook2: "Du suchst ein Gericht oder kochst mit dem, was da ist. Die App liefert das Rezept als Zeitstrahl: jede Zutat steht an dem Schritt, in dem sie drankommt. Kein Blogtext, keine Liste quer über dem Rezept. Suchen. Zwei Wege. „Welches Gericht möchtest du kochen?“ grenzt ein: Küche, Ernährung, Schwerpunkt, Charakter, Basis. de filtert die Liste auf das, was mit de beginnt. „Welche Zutaten hast du da?“ wächst Zeile für Zeile, Einträge lassen sich wieder rausnehmen. Ab drei Zutaten kommen Vorschläge. Kochen. Kurze Schritte, große Schrift, Zutaten direkt darüber. Eine Zeile reicht als Überblick, der Ablauf bleibt in der Kochreihenfolge. Planen. Freitag, Samstag, Sonntag. Daraus eine Einkaufsliste, gleiche Zutaten zusammengefasst, mit Häkchen. StraightCook ist die ruhige Koch-App neben GymTimer und NutriTimer. Ton und Gold, wenig Farbe, viel Text zum Lesen in der Küche.",
           "garden-rel": "Geplantes Release: Februar 2027",
           garden: "Garten-Timer.",
-          note: "Werbevideo und Store-Links folgen."
+          pictures: "Bilder",
+          "pictures-empty": "Noch keine Bilder.",
+          "pictures-close": "Schließen",
+          "pictures-prev": "Vorheriges Bild",
+          "pictures-next": "Nächstes Bild",
+          video: "Video",
+          "video-empty": "Noch kein Video.",
+          stores: "Stores",
+          "stores-empty": "Noch keine Stores."
         },
         en: {
           "nav-home": "Home",
@@ -144,7 +193,15 @@
           cook2: "You look up a dish or cook with what you have. The app gives the recipe as a timeline: each ingredient sits on the step where it is used. No blog text, no list across the top of the recipe. Search. Two ways. “Which dish do you want to cook?” narrows it: cuisine, diet, focus, character, base. de filters the list to what starts with de. “Which ingredients do you have?” grows line by line, and entries can be removed. From three ingredients, suggestions appear. Cooking. Short steps, large type, ingredients directly above. One line is enough as an overview, and the flow stays in cooking order. Planning. Friday, Saturday, Sunday. That becomes a shopping list, same ingredients combined, with checkmarks. StraightCook is the quiet cooking app beside GymTimer and NutriTimer. Clay and gold, little colour, plenty of text to read in the kitchen.",
           "garden-rel": "Planned release: February 2027",
           garden: "Garden timer.",
-          note: "Promo video and store links to follow."
+          pictures: "Pictures",
+          "pictures-empty": "No pictures yet.",
+          "pictures-close": "Close",
+          "pictures-prev": "Previous picture",
+          "pictures-next": "Next picture",
+          video: "Movie",
+          "video-empty": "No movie yet.",
+          stores: "Stores",
+          "stores-empty": "No stores yet."
         }
       };
       var flags = {
@@ -160,6 +217,10 @@
         document.querySelectorAll("[data-i18n]").forEach(function (node) {
           node.textContent = text[node.getAttribute("data-i18n")];
         });
+        document.querySelectorAll("[data-i18n-label]").forEach(function (node) {
+          node.setAttribute("aria-label", text[node.getAttribute("data-i18n-label")]);
+        });
+        document.querySelector(".settings-toggle").setAttribute("aria-label", text.settings);
         flag.setAttribute("viewBox", views[lang]);
         flag.innerHTML = flags[lang];
         toggle.setAttribute("aria-label", lang === "de" ? "Switch to English" : "Auf Deutsch wechseln");
@@ -175,6 +236,106 @@
       var saved = "de";
       try { saved = localStorage.getItem(key) || "de"; } catch (e) {}
       apply(saved === "en" ? "en" : "de");
+    })();
+  </script>
+  <script>
+    (function () {
+      var names = {
+        gymtimer: "GymTimer",
+        nutritimer: "NutriTimer",
+        straightcook: "StraightCook",
+        time2garden: "Time2Garden"
+      };
+      var dialog = document.getElementById("pictures-dialog");
+      var dataEl = document.getElementById("app-pictures");
+      var title = dialog.querySelector(".gallery-title");
+      var empty = dialog.querySelector(".gallery-empty");
+      var img = dialog.querySelector(".gallery-img");
+      var prev = dialog.querySelector(".gallery-prev");
+      var next = dialog.querySelector(".gallery-next");
+      var app = null;
+      var kind = "pictures";
+      var index = 0;
+
+      function pictures() {
+        try {
+          var all = JSON.parse(dataEl.textContent);
+          var items = all && all[app];
+          return Array.isArray(items) ? items : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function line(name) {
+        var node = dialog.querySelector('[data-i18n="' + name + '"]');
+        return node ? node.textContent : "";
+      }
+
+      function showEmpty() {
+        prev.hidden = true;
+        next.hidden = true;
+        img.hidden = true;
+        img.removeAttribute("src");
+        img.alt = "";
+        empty.hidden = false;
+        empty.textContent = line(kind + "-empty");
+      }
+
+      function render() {
+        title.textContent = names[app] || "";
+        if (kind !== "pictures") {
+          showEmpty();
+          return;
+        }
+        var items = pictures();
+        var many = items.length > 1;
+        prev.hidden = !many;
+        next.hidden = !many;
+        if (!items.length) {
+          showEmpty();
+          return;
+        }
+        if (index < 0 || index >= items.length) index = 0;
+        empty.hidden = true;
+        img.hidden = false;
+        img.alt = (names[app] || "") + " " + (index + 1);
+        img.src = items[index];
+      }
+
+      function step(dir) {
+        if (kind !== "pictures") return;
+        var items = pictures();
+        if (items.length < 2) return;
+        index = (index + dir + items.length) % items.length;
+        render();
+      }
+
+      function bind(selector, nextKind, attr) {
+        document.querySelectorAll(selector).forEach(function (button) {
+          button.addEventListener("click", function () {
+            kind = nextKind;
+            app = button.getAttribute(attr);
+            index = 0;
+            render();
+            dialog.showModal();
+          });
+        });
+      }
+
+      bind("[data-pictures]", "pictures", "data-pictures");
+      bind("[data-video]", "video", "data-video");
+      bind("[data-stores]", "stores", "data-stores");
+      dialog.querySelector(".gallery-close").addEventListener("click", function () { dialog.close(); });
+      prev.addEventListener("click", function () { step(-1); });
+      next.addEventListener("click", function () { step(1); });
+      dialog.addEventListener("click", function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
+        else if (event.key === "ArrowRight") { event.preventDefault(); step(1); }
+      });
     })();
   </script>
 <script src="/theme.js"></script>
