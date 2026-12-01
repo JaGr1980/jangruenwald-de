@@ -103,7 +103,14 @@ footer p { margin: 0.2rem 0; font-size: 1rem; }
 .tools { display: flex; align-items: center; margin-right: 1rem; }
 .lang { position: relative; }
 .settings { position: relative; margin-left: 0.85rem; }
-.settings-toggle { border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; padding: 0.85rem 0.2rem; }
+.settings-toggle {
+  display: flex; align-items: center; justify-content: center;
+  border: 0; background: transparent; color: var(--ink);
+  cursor: pointer; line-height: 0; padding: 0.85rem 0.2rem;
+}
+.settings-toggle:hover, .settings-toggle:focus { background: transparent; }
+.settings-toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.settings-icon { display: block; width: 22px; height: 18px; }
 .settings-menu {
   display: none; position: absolute; top: calc(100% + 0.35rem); right: 0;
   min-width: 9.5rem; margin: 0; padding: 0.3rem; list-style: none;
