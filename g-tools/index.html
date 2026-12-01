@@ -19,7 +19,8 @@
     .placeholders { display: flex; justify-content: center; gap: 0.75rem; margin-top: 0.75rem; }
     .slot { min-width: 6.5rem; padding: 0.55rem 0.9rem; border: 1px dashed var(--orange); border-radius: 0.4rem; color: var(--orange); font-size: 0.95rem; }
     .plan { margin: 0 0 1.5rem; }
-    .unreleased { margin-top: 0.75rem; font-weight: 650; letter-spacing: 0.03em; }
+    .unreleased { margin-top: 0.75rem; font-weight: 650; letter-spacing: 0.03em; color: #F7525F; }
+    .release { margin-top: 0.35rem; }
     .pending { display: none; }
     .app-icon { display: block; width: 160px; max-width: 160px; height: auto; margin: 0 auto 0.75rem; }
   </style>
@@ -30,7 +31,7 @@
       <a href="/" data-i18n="nav-home">Start</a>
       <a href="/g-tools/" aria-current="page">G-Tools</a>
     </nav>
-    <button type="button" class="theme-toggle" data-theme-toggle>Dunkel</button>
+    <div class="tools">
     <div class="lang">
       <button class="lang-toggle" type="button" data-switch aria-label="Sprache wechseln">
         <svg class="flag" viewBox="0 0 60 30" aria-hidden="true" data-flag></svg>
@@ -40,18 +41,22 @@
         <li><button type="button" data-set="en"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk"><path d="M0,0 h60 v30 h-60 z"/></clipPath><g clip-path="url(#uk)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#fff" stroke-width="6"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></g></svg>English</button></li>
       </ul>
     </div>
+    <div class="settings">
+      <button type="button" class="settings-toggle" data-i18n="settings">Einstellungen</button>
+      <ul class="settings-menu"><li><button type="button" data-theme-toggle>Dunkel</button></li></ul>
+    </div>
+    </div>
   </header>
   <main>
     <img class="logo" src="G-Tools.png" alt="G-Tools" width="280">
     <h1>G-Tools</h1>
-    <p class="plan" data-i18n="plan">Geplant: GymTimer Dezember 2026, NutriTimer Januar 2027, StraightCook Februar 2027, Time2Garden Februar 2027.</p>
     <section>
       <img class="app-icon" src="GymTimer.png" alt="GymTimer" width="160">
       <h2>GymTimer</h2>
-      <p class="note" data-i18n="gym-when">Dezember 2026</p>
       <div class="app-copy">
         <p data-i18n="gym1">GymTimer hält das Training im Blick, ohne dich abzulenken.</p>
         <p class="unreleased" data-i18n="gym-tease">Intervallti... NOT RELEASED YET!!!</p>
+        <p class="release" data-i18n="gym-rel">Geplantes Release: Dezember 2026</p>
         <p class="pending" data-i18n="gym2">Intervalltimer, Stoppuhr, Zähler und mehrere benannte Timer laufen nebeneinander. Fürs Krafttraining legst du Pläne mit Sätzen, Wiederholungen, Gewicht und Pausen an. Nach der Einheit siehst du Dauer, Kalorien und Statistik. Töne, Vibration und eine Meldung sagen dir, wann es weitergeht. Hell oder dunkel, Deutsch oder Englisch. Alles bleibt auf deinem Gerät.</p>
       </div>
       <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
@@ -60,10 +65,10 @@
     <section>
       <img class="app-icon" src="NutriTimer.png" alt="NutriTimer" width="160">
       <h2>NutriTimer</h2>
-      <p class="note" data-i18n="nutri-when">Januar 2027</p>
       <div class="app-copy">
         <p data-i18n="nutri1">Dein ehrlicher Begleiter für Ernährung und Training.</p>
         <p class="unreleased" data-i18n="nutri-tease">Kein Zauber... NOT RELEASED YET!!!</p>
+        <p class="release" data-i18n="nutri-rel">Geplantes Release: Januar 2027</p>
         <p class="pending" data-i18n="nutri2">Kein Zauber, nur deine Daten. Trag Mahlzeiten ein, wie du isst: einzeln oder als Menü. Barcode, Suche, Favoriten, Verlauf oder von Hand. Gramm, Milliliter oder Stück, auch 1/4 und 1/2. Wasser zum Tee dazu, Uhrzeit dazu, Menü benennen und mit dem Stern merken. Nährwerte siehst du sofort: Kalorien, Eiweiß, Kohlenhydrate, Zucker, Fett, Salz, Ballaststoffe und Alkohol. Die Übersicht zeigt den Tag gegen dein Ziel. Liegt ein Wert darüber, bleibt der Balken voll und eine Linie markiert das Ziel. Training hebt das Kalorienziel um die verbrannten Kalorien an. Fastenfenster und Unverträglichkeiten erinnern dich, bevor etwas in der Liste landet. Gewicht, BMI und Tagesbedarf stehen im Profil. Die Statistik zeigt 7 und 30 Tage, Serien und deine häufigsten Lebensmittel. Das Training kennt über 30 Sportarten, schätzt die Kalorien aus deinem Gewicht und zeigt den Monat als Raster oder Heatmap. Einträge bleiben auf dem Handy. Produktdaten kommen von Open Food Facts. Deutsch und Englisch.</p>
       </div>
       <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
@@ -71,10 +76,10 @@
     </section>
     <section>
       <h2>StraightCook</h2>
-      <p class="note" data-i18n="cook-when">Februar 2027</p>
       <div class="app-copy">
         <p data-i18n="cook1">Kochen ohne Gelaber.</p>
         <p class="unreleased" data-i18n="cook-tease">Du suchst... NOT RELEASED YET!!!</p>
+        <p class="release" data-i18n="cook-rel">Geplantes Release: Februar 2027</p>
         <p class="pending" data-i18n="cook2">Du suchst ein Gericht oder kochst mit dem, was da ist. Die App liefert das Rezept als Zeitstrahl: jede Zutat steht an dem Schritt, in dem sie drankommt. Kein Blogtext, keine Liste quer über dem Rezept. Suchen. Zwei Wege. „Welches Gericht möchtest du kochen?“ grenzt ein: Küche, Ernährung, Schwerpunkt, Charakter, Basis. de filtert die Liste auf das, was mit de beginnt. „Welche Zutaten hast du da?“ wächst Zeile für Zeile, Einträge lassen sich wieder rausnehmen. Ab drei Zutaten kommen Vorschläge. Kochen. Kurze Schritte, große Schrift, Zutaten direkt darüber. Eine Zeile reicht als Überblick, der Ablauf bleibt in der Kochreihenfolge. Planen. Freitag, Samstag, Sonntag. Daraus eine Einkaufsliste, gleiche Zutaten zusammengefasst, mit Häkchen. StraightCook ist die ruhige Koch-App neben GymTimer und NutriTimer. Ton und Gold, wenig Farbe, viel Text zum Lesen in der Küche.</p>
       </div>
       <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
@@ -82,10 +87,10 @@
     </section>
     <section>
       <h2>Time2Garden</h2>
-      <p class="note" data-i18n="garden-when">Februar 2027</p>
       <div class="app-copy">
         <p data-i18n="garden">Garten-Timer.</p>
         <p class="unreleased">NOT RELEASED YET!!!</p>
+        <p class="release" data-i18n="garden-rel">Geplantes Release: Februar 2027</p>
       </div>
       <p class="note" data-i18n="note">Werbevideo und Store-Links folgen.</p>
       <div class="placeholders"><div class="slot">Video</div><div class="slot">Stores</div></div>
@@ -93,7 +98,7 @@
   </main>
   <footer>
     <p data-i18n="copy">Copyright © 2026 G-Tools. Alle Rechte vorbehalten.</p>
-    <p class="footer-links"><a href="/datenschutz/">Datenschutzerklärung</a><a href="/impressum/" data-i18n="legal">AGB / Impressum</a><a href="/sitemap/">Site Map</a></p>
+    <p class="footer-links"><a href="/datenschutz/">Datenschutzerklärung</a><a href="/impressum/" data-i18n="legal">Impressum</a><a href="/sitemap/">Site Map</a></p>
   </footer>
   <script>
     (function () {
@@ -101,43 +106,43 @@
       var copy = {
         de: {
           "nav-home": "Start",
+          settings: "Einstellungen",
           copy: "Copyright © 2026 G-Tools. Alle Rechte vorbehalten.",
-          legal: "AGB / Impressum",
-          plan: "Geplant: GymTimer Dezember 2026, NutriTimer Januar 2027, StraightCook Februar 2027, Time2Garden Februar 2027.",
-          "gym-when": "Dezember 2026",
+          legal: "Impressum",
+          "gym-rel": "Geplantes Release: Dezember 2026",
           gym1: "GymTimer hält das Training im Blick, ohne dich abzulenken.",
           "gym-tease": "Intervallti... NOT RELEASED YET!!!",
           gym2: "Intervalltimer, Stoppuhr, Zähler und mehrere benannte Timer laufen nebeneinander. Fürs Krafttraining legst du Pläne mit Sätzen, Wiederholungen, Gewicht und Pausen an. Nach der Einheit siehst du Dauer, Kalorien und Statistik. Töne, Vibration und eine Meldung sagen dir, wann es weitergeht. Hell oder dunkel, Deutsch oder Englisch. Alles bleibt auf deinem Gerät.",
-          "nutri-when": "Januar 2027",
+          "nutri-rel": "Geplantes Release: Januar 2027",
           nutri1: "Dein ehrlicher Begleiter für Ernährung und Training.",
           "nutri-tease": "Kein Zauber... NOT RELEASED YET!!!",
           nutri2: "Kein Zauber, nur deine Daten. Trag Mahlzeiten ein, wie du isst: einzeln oder als Menü. Barcode, Suche, Favoriten, Verlauf oder von Hand. Gramm, Milliliter oder Stück, auch 1/4 und 1/2. Wasser zum Tee dazu, Uhrzeit dazu, Menü benennen und mit dem Stern merken. Nährwerte siehst du sofort: Kalorien, Eiweiß, Kohlenhydrate, Zucker, Fett, Salz, Ballaststoffe und Alkohol. Die Übersicht zeigt den Tag gegen dein Ziel. Liegt ein Wert darüber, bleibt der Balken voll und eine Linie markiert das Ziel. Training hebt das Kalorienziel um die verbrannten Kalorien an. Fastenfenster und Unverträglichkeiten erinnern dich, bevor etwas in der Liste landet. Gewicht, BMI und Tagesbedarf stehen im Profil. Die Statistik zeigt 7 und 30 Tage, Serien und deine häufigsten Lebensmittel. Das Training kennt über 30 Sportarten, schätzt die Kalorien aus deinem Gewicht und zeigt den Monat als Raster oder Heatmap. Einträge bleiben auf dem Handy. Produktdaten kommen von Open Food Facts. Deutsch und Englisch.",
-          "cook-when": "Februar 2027",
+          "cook-rel": "Geplantes Release: Februar 2027",
           cook1: "Kochen ohne Gelaber.",
           "cook-tease": "Du suchst... NOT RELEASED YET!!!",
           cook2: "Du suchst ein Gericht oder kochst mit dem, was da ist. Die App liefert das Rezept als Zeitstrahl: jede Zutat steht an dem Schritt, in dem sie drankommt. Kein Blogtext, keine Liste quer über dem Rezept. Suchen. Zwei Wege. „Welches Gericht möchtest du kochen?“ grenzt ein: Küche, Ernährung, Schwerpunkt, Charakter, Basis. de filtert die Liste auf das, was mit de beginnt. „Welche Zutaten hast du da?“ wächst Zeile für Zeile, Einträge lassen sich wieder rausnehmen. Ab drei Zutaten kommen Vorschläge. Kochen. Kurze Schritte, große Schrift, Zutaten direkt darüber. Eine Zeile reicht als Überblick, der Ablauf bleibt in der Kochreihenfolge. Planen. Freitag, Samstag, Sonntag. Daraus eine Einkaufsliste, gleiche Zutaten zusammengefasst, mit Häkchen. StraightCook ist die ruhige Koch-App neben GymTimer und NutriTimer. Ton und Gold, wenig Farbe, viel Text zum Lesen in der Küche.",
-          "garden-when": "Februar 2027",
+          "garden-rel": "Geplantes Release: Februar 2027",
           garden: "Garten-Timer.",
           note: "Werbevideo und Store-Links folgen."
         },
         en: {
           "nav-home": "Home",
+          settings: "Settings",
           copy: "Copyright © 2026 G-Tools. All rights reserved.",
-          legal: "Terms / Legal notice",
-          plan: "Planned: GymTimer December 2026, NutriTimer January 2027, StraightCook February 2027, Time2Garden February 2027.",
-          "gym-when": "December 2026",
+          legal: "Legal notice",
+          "gym-rel": "Planned release: December 2026",
           gym1: "GymTimer keeps the workout in view without distracting you.",
           "gym-tease": "Interval t... NOT RELEASED YET!!!",
           gym2: "Interval timer, stopwatch, counter and several named timers run side by side. For strength training you set plans with sets, reps, weight and rests. After the session you see duration, calories and stats. Sounds, vibration and a notification tell you when to continue. Light or dark, German or English. Everything stays on your device.",
-          "nutri-when": "January 2027",
+          "nutri-rel": "Planned release: January 2027",
           nutri1: "Your straight companion for food and training.",
           "nutri-tease": "No tricks... NOT RELEASED YET!!!",
           nutri2: "No tricks, only your data. Log meals the way you eat them: one item or a menu. Barcode, search, favourites, history or by hand. Grams, millilitres or pieces, including 1/4 and 1/2. Add water to tea, add the time, name the menu and star it. Nutrients show at once: calories, protein, carbohydrates, sugar, fat, salt, fibre and alcohol. The day view compares you with your target. Past the target, the bar stays full and a line marks the goal. Training raises the calorie target by the calories burned. Fasting windows and intolerances warn you before something lands on the list. Weight, BMI and daily needs sit in the profile. Stats cover 7 and 30 days, streaks and your most used foods. Training knows over 30 sports, estimates calories from your weight and shows the month as a grid or heatmap. Entries stay on the phone. Product data comes from Open Food Facts. German and English.",
-          "cook-when": "February 2027",
+          "cook-rel": "Planned release: February 2027",
           cook1: "Cooking without the chatter.",
           "cook-tease": "You look... NOT RELEASED YET!!!",
           cook2: "You look up a dish or cook with what you have. The app gives the recipe as a timeline: each ingredient sits on the step where it is used. No blog text, no list across the top of the recipe. Search. Two ways. “Which dish do you want to cook?” narrows it: cuisine, diet, focus, character, base. de filters the list to what starts with de. “Which ingredients do you have?” grows line by line, and entries can be removed. From three ingredients, suggestions appear. Cooking. Short steps, large type, ingredients directly above. One line is enough as an overview, and the flow stays in cooking order. Planning. Friday, Saturday, Sunday. That becomes a shopping list, same ingredients combined, with checkmarks. StraightCook is the quiet cooking app beside GymTimer and NutriTimer. Clay and gold, little colour, plenty of text to read in the kitchen.",
-          "garden-when": "February 2027",
+          "garden-rel": "Planned release: February 2027",
           garden: "Garden timer.",
           note: "Promo video and store links to follow."
         }
