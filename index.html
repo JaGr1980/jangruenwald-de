@@ -6,6 +6,7 @@
   <title>Jan Grünwald - G-CORPORATE</title>
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="stylesheet" href="/site.css">
+  <script>try { if (localStorage.getItem("jg-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}</script>
   <style>
     main {
       flex: 1;
@@ -28,6 +29,7 @@
       <a href="/test-1/" data-i18n="nav-test1">Test 1</a>
       <a href="/test-2/" data-i18n="nav-test2">Test 2</a>
     </nav>
+    <button type="button" class="theme-toggle" data-theme-toggle>Dunkel</button>
     <div class="lang">
       <button class="lang-toggle" type="button" data-switch aria-label="Sprache wechseln">
         <svg class="flag" viewBox="0 0 60 30" aria-hidden="true" data-flag></svg>
@@ -84,5 +86,6 @@
       apply(saved === "en" ? "en" : "de");
     })();
   </script>
+<script src="/theme.js"></script>
 </body>
 </html>

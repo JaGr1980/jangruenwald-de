@@ -2,14 +2,26 @@
 
 :root {
   --bg: #D9D9D9;
-  --bar: #cfcfcf;
+  --bar: #CFCFCF;
   --line: #bdbdbd;
   --stroke: #b5b5b5;
   --ink: #1a1a1a;
   --muted: #333333;
-  --orange: #ff914d;
+  --orange: #FF914D;
   --orange-soft: #ffc299;
-  --card: #e4e4e4;
+  --card: #FFFFFF;
+  --start: #81C784;
+  --stop: #F7525F;
+  --reset: #A1A1A1;
+}
+html[data-theme="dark"] {
+  --bg: #1E1E1E;
+  --bar: #3C3C3C;
+  --card: #2C2C2C;
+  --ink: #ffffff;
+  --muted: #e6e6e6;
+  --line: #4a4a4a;
+  --stroke: #6e6e6e;
 }
 
 html { font-size: 16px; }
@@ -48,8 +60,8 @@ nav a + a::before {
   height: 40%;
   background: var(--stroke);
 }
-nav a:hover { background: var(--orange-soft); color: var(--ink); }
-nav a[aria-current="page"] { background: var(--orange); color: var(--ink); }
+nav a:hover { background: var(--orange-soft); color: #1a1a1a; }
+nav a[aria-current="page"] { background: var(--orange); color: #1a1a1a; }
 h1 {
   margin: 0 0 1rem;
   color: var(--orange);
@@ -88,3 +100,23 @@ footer p { margin: 0.2rem 0; font-size: 1rem; }
   height: 0.9em;
   background: var(--stroke);
 }
+.theme-toggle { margin-right: 0.85rem; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 0.95rem; cursor: pointer; }
+.lang { position: relative; margin-right: 1rem; }
+.lang-toggle { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; line-height: 0; border-radius: 2px; }
+.lang-toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.flag { display: block; width: 28px; height: 18px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18); }
+.lang-menu {
+  display: none; position: absolute; top: calc(100% + 0.35rem); right: 0;
+  min-width: 9.5rem; margin: 0; padding: 0.3rem; list-style: none;
+  background: var(--card); color: var(--ink); border-radius: 0.4rem; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+.lang:hover .lang-menu, .lang:focus-within .lang-menu { display: block; }
+.lang-menu button {
+  display: flex; align-items: center; gap: 0.55rem; width: 100%;
+  padding: 0.4rem 0.5rem; border: 0; border-radius: 0.3rem;
+  background: transparent; color: var(--ink); font: inherit; font-size: 0.95rem;
+  text-align: left; cursor: pointer;
+}
+.lang-menu button:hover, .lang-menu button:focus-visible { background: var(--bar); outline: none; }
+.lang-menu button[aria-current="true"] { color: var(--orange); font-weight: 650; }
+.lang-menu .flag { width: 22px; height: 14px; }
