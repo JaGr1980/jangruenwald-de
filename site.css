@@ -1,0 +1,90 @@
+/* Shared look for jangruenwald.de. Link from every page: <link rel="stylesheet" href="/site.css"> */
+
+:root {
+  --bg: #D9D9D9;
+  --bar: #cfcfcf;
+  --line: #bdbdbd;
+  --stroke: #b5b5b5;
+  --ink: #1a1a1a;
+  --muted: #333333;
+  --orange: #ff914d;
+  --orange-soft: #ffc299;
+  --card: #e4e4e4;
+}
+
+html { font-size: 16px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+nav { display: flex; align-items: stretch; }
+nav a {
+  position: relative;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 0.85rem 1.15rem;
+}
+nav a + a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 40%;
+  background: var(--stroke);
+}
+nav a:hover { background: var(--orange-soft); color: var(--ink); }
+nav a[aria-current="page"] { background: var(--orange); color: var(--ink); }
+h1 {
+  margin: 0 0 1rem;
+  color: var(--orange);
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+h2 { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.25; }
+p { font-size: 1rem; line-height: 1.6; }
+main a { color: var(--orange); }
+footer {
+  padding: 1rem 1.25rem 1.25rem;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+footer a { color: var(--muted); text-decoration: none; font-size: 1rem; }
+footer a:hover { color: var(--orange); }
+footer p { margin: 0.2rem 0; font-size: 1rem; }
+.footer-links a {
+  display: inline-block;
+  position: relative;
+  margin: 0 0.45rem;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+.footer-links a + a::before {
+  content: "";
+  position: absolute;
+  left: -0.45rem;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 1px;
+  height: 0.9em;
+  background: var(--stroke);
+}
