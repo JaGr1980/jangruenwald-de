@@ -6,6 +6,7 @@
   <title>Jan Grünwald - Impressum</title>
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="stylesheet" href="/site.css">
+  <script>try { if (localStorage.getItem("jg-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}</script>
   <style>
     main { width: min(40rem, calc(100% - 2.5rem)); margin: 0 auto; padding: 1rem 0 2rem; flex: 1; }
     main h2 { margin: 1.4rem 0 0.4rem; }
@@ -16,6 +17,7 @@
 <body>
   <header>
     <nav><a href="/" data-i18n="nav">Start</a><a href="/g-tools/">G-Tools</a></nav>
+    <button type="button" class="theme-toggle" data-theme-toggle>Dunkel</button>
     <div class="lang">
       <button class="lang-toggle" type="button" data-switch><svg class="flag" viewBox="0 0 5 3" data-flag></svg></button>
       <ul class="lang-menu">
@@ -79,5 +81,6 @@
       apply(saved === "en" ? "en" : "de");
     })();
   </script>
+<script src="/theme.js"></script>
 </body>
 </html>
