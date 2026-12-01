@@ -5,33 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jan Grünwald - Site Map</title>
   <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/site.css">
   <style>
-    html { font-size: 16px; }
-    body { margin: 0; min-height: 100vh; background: #D9D9D9; color: #1a1a1a; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 1rem; display: flex; flex-direction: column; }
-    header { display: flex; align-items: center; justify-content: space-between; background: #cfcfcf; border-bottom: 1px solid #bdbdbd; }
-    nav { display: flex; align-items: stretch; }
-    nav a { position: relative; color: #1a1a1a; text-decoration: none; font-size: 1rem; padding: 0.85rem 1.15rem; }
-    nav a + a::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 1px; height: 40%; background: #b5b5b5; }
-    nav a:hover, nav a[aria-current="page"] { background: #ffc299; color: #1a1a1a; }
-    .lang { margin-right: 1rem; }
-    main { width: min(40rem, calc(100% - 2.5rem)); margin: 0 auto; padding: 1rem 0 2rem; flex: 1; font-size: 1rem; line-height: 1.6; }
-    p { font-size: 1rem; line-height: 1.6; }
-    h1 { margin: 0 0 1rem; color: #ff914d; font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; }
-    h2 { margin: 1.4rem 0 0.4rem; font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.25; }
-    li { margin: 0.4rem 0; } main a { color: #ff914d; }
-    footer { padding: 1rem 1.25rem 1.25rem; text-align: center; font-size: 1rem; color: #333333; border-top: 1px solid #bdbdbd; }
-    footer a { color: #333333; text-decoration: none; font-size: 1rem; }
-    footer a:hover { color: #ffc299; }
-    footer p { margin: 0.2rem 0; font-size: 1rem; }
-    .footer-links a { display: inline-block; position: relative; margin: 0 0.45rem; line-height: 1.6; vertical-align: middle; }
-    .footer-links a:first-child::after { content: ""; position: absolute; top: 50%; left: calc(100% + 0.45rem); width: 1px; height: 40%; background: #b5b5b5; transform: translate(-50%, -50%); }
-    .lang { position: relative; } .lang-toggle { border: 0; background: none; padding: 0; cursor: pointer; }
-    .flag { width: 28px; height: 18px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
-    .lang-menu { display: none; position: absolute; right: 0; top: calc(100% + .35rem); margin: 0; padding: .3rem; list-style: none; background: #ededed; border-radius: .4rem; min-width: 9.5rem; }
-    .lang:hover .lang-menu, .lang:focus-within .lang-menu { display: block; }
-    .lang-menu button { display: flex; gap: .55rem; align-items: center; width: 100%; border: 0; background: none; font: inherit; padding: .4rem .5rem; cursor: pointer; }
-    .lang-menu button[aria-current="true"] { color: #ff914d; font-weight: 650; }
-    .lang-menu .flag { width: 22px; height: 14px; }
+    main { width: min(40rem, calc(100% - 2.5rem)); margin: 0 auto; padding: 1rem 0 2rem; flex: 1; }
+    main li { margin: 0.4rem 0; }
   </style>
 </head>
 <body>
@@ -55,7 +32,7 @@
   </main>
   <footer>
     <p data-i18n="copy">Copyright © 2026 G-Tools. Alle Rechte vorbehalten.</p>
-    <p class="footer-links"><a href="/datenschutz/" data-i18n="priv">Datenschutzerklärung</a> <a href="/impressum/" data-i18n="legal">AGB / Impressum</a> | <a href="/sitemap/">Site Map</a></p>
+    <p class="footer-links"><a href="/datenschutz/" data-i18n="priv">Datenschutzerklärung</a><a href="/impressum/" data-i18n="legal">AGB / Impressum</a><a href="/sitemap/">Site Map</a></p>
   </footer>
   <script>
     (function () {
