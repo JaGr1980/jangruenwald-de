@@ -42,7 +42,8 @@
       height: 40%;
       background: #b5b5b5;
     }
-    nav a:hover, nav a[aria-current="page"] { background: #ffc299; color: #1a1a1a; }
+    nav a:hover { background: #ffc299; color: #1a1a1a; }
+    nav a[aria-current="page"] { background: #ff914d; color: #1a1a1a; }
     .lang { margin-right: 1rem; }
     main {
       flex: 1;
@@ -76,15 +77,15 @@
       line-height: 1.6;
       vertical-align: middle;
     }
-    .footer-links a:first-child::after {
+    .footer-links a + a::before {
       content: "";
       position: absolute;
+      left: -0.45rem;
       top: 50%;
-      left: calc(100% + 0.45rem);
-      width: 1px;
-      height: 40%;
-      background: #b5b5b5;
       transform: translate(-50%, -50%);
+      width: 1px;
+      height: 0.9em;
+      background: #b5b5b5;
     }
     .lang { position: relative; }
     .lang-toggle { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; line-height: 0; border-radius: 2px; }
@@ -112,6 +113,8 @@
     <nav>
       <a href="/" aria-current="page" data-i18n="nav-home">Start</a>
       <a href="/g-tools/">G-Tools</a>
+      <a href="/test-1/" data-i18n="nav-test1">Test 1</a>
+      <a href="/test-2/" data-i18n="nav-test2">Test 2</a>
     </nav>
     <div class="lang">
       <button class="lang-toggle" type="button" data-switch aria-label="Sprache wechseln">
@@ -129,12 +132,12 @@
   </main>
   <footer>
     <p data-i18n="copy">Copyright © 2026 G-Tools. Alle Rechte vorbehalten.</p>
-    <p class="footer-links"><a href="/datenschutz/">Datenschutzerklärung</a> <a href="/impressum/" data-i18n="legal">AGB / Impressum</a> <span aria-hidden="true">|</span> <a href="/sitemap/">Site Map</a></p>
+    <p class="footer-links"><a href="/datenschutz/" data-i18n="priv">Datenschutzerklärung</a><a href="/impressum/" data-i18n="legal">Impressum</a><a href="/sitemap/">Site Map</a></p>
   </footer>
   <script>
     (function () {
       var key = "jg-lang";
-      var extra = { de: { "nav-home": "Start", copy: "Copyright © 2026 G-Tools. Alle Rechte vorbehalten.", legal: "AGB / Impressum" }, en: { "nav-home": "Home", copy: "Copyright © 2026 G-Tools. All rights reserved.", legal: "Terms / Legal notice" } };
+      var extra = { de: { "nav-home": "Start", "nav-test1": "Test 1", "nav-test2": "Test 2", copy: "Copyright © 2026 G-Tools. Alle Rechte vorbehalten.", priv: "Datenschutzerklärung", legal: "Impressum" }, en: { "nav-home": "Home", "nav-test1": "Test 1", "nav-test2": "Test 2", copy: "Copyright © 2026 G-Tools. All rights reserved.", priv: "Privacy", legal: "Legal notice" } };
       var flags = {
         de: '<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/>',
         en: '<clipPath id="uk-btn"><path d="M0,0 h60 v30 h-60 z"/></clipPath><g clip-path="url(#uk-btn)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#fff" stroke-width="6"/><path d="M0,0 l60,30 M60,0 l-60,30" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></g>'
